@@ -1,0 +1,60 @@
+{
+  "name": "postzebra",
+  "version": "0.1.0",
+  "description": "Open-source multi-platform publishing CLI & MCP server for AI agents (Claude Code, OpenClaw, Cursor). Local BYO-Key mode + ShowInAI Cloud.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://postzebra.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/postzebra/postzebra.git"
+  },
+  "bugs": {
+    "url": "https://github.com/postzebra/postzebra/issues"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "ai-agent",
+    "claude-code",
+    "openclaw",
+    "cursor",
+    "publishing",
+    "cross-posting",
+    "social-media",
+    "cms",
+    "cli",
+    "postzebra",
+    "showinai"
+  ],
+  "bin": {
+    "postzebra": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "SKILL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json && node -e \"const fs=require('node:fs'); fs.chmodSync('dist/cli.js', 0o755);\"",
+    "typecheck": "tsc --noEmit -p tsconfig.test.json",
+    "test": "npm run build && rm -rf dist-test && tsc -p tsconfig.test.json && node --test dist-test/tests/*.test.js",
+    "clean": "rm -rf dist dist-test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

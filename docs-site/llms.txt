@@ -1,0 +1,14 @@
+# PostZebra
+
+> Open-source multi-platform publishing CLI & MCP server for AI agents (Claude Code, OpenClaw, Cursor, Codex, ChatGPT), built by ShowInAI.
+
+- Homepage: https://postzebra.com/
+- GitHub Repository (MIT): https://github.com/postzebra/postzebra
+- Managed OAuth Cloud (25+ Platforms, Content Studio & 48h Live Verification): https://www.showinai.com/features/agent-multi-platform-publishing/
+- Hosted Remote MCP Server: https://mcp.showinai.com/mcp
+
+## Local Free BYO-Key Channels (9)
+- devto, hashnode, ghost, wordpress, bluesky, mastodon, discord, telegram, github_pr
+
+## ShowInAI Cloud Managed OAuth Channels (17+)
+- x, linkedin, threads, instagram, facebook, pinterest, reddit, youtube, vimeo, shopify, webflow, hubspot, tumblr, medium, substack, spotify_podcast, apple_podcast
