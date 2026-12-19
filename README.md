@@ -1,43 +1,45 @@
-# PostZebra
+<p align="center">
+  <a href="https://postzebra.com/">
+    <img src="https://postzebra.com/og-image.png" alt="PostZebra — Multi-Platform Publishing CLI & MCP Server for AI Agents" width="100%" />
+  </a>
+</p>
 
-**Open-source multi-platform publishing CLI & MCP server for AI agents** (Claude Code, OpenClaw, Cursor, Codex, ChatGPT) — built by [ShowInAI](https://www.showinai.com/features/agent-multi-platform-publishing/).
+<h1 align="center">PostZebra</h1>
 
-Publish across blogs, CMS, social networks, and developer communities from one command or MCP tool call. **Zero runtime dependencies. Zero database. Zero Docker.**
+<p align="center">
+  <strong>Open-source multi-platform publishing CLI &amp; MCP server for AI agents.</strong><br />
+  Publish from Claude Code, OpenClaw, or Cursor across developer blogs, CMS, and social channels — zero runtime dependencies.
+</p>
 
-- **Website & Docs**: [postzebra.com](https://postzebra.com)
-- **Cloud Managed OAuth (25+ Channels + 48h Live Proof)**: [ShowInAI Agent Publishing](https://www.showinai.com/features/agent-multi-platform-publishing/)
+<p align="center">
+  <a href="https://postzebra.com/">Website</a> &nbsp;·&nbsp;
+  <a href="https://www.showinai.com/features/agent-multi-platform-publishing/">ShowInAI Cloud (25+ OAuth)</a> &nbsp;·&nbsp;
+  <a href="https://www.showinai.com/features/mcp-indexnow-integrations/">Hosted MCP</a> &nbsp;·&nbsp;
+  <a href="./SKILL.md">SKILL.md</a> &nbsp;·&nbsp;
+  <a href="https://postzebra.com/llms.txt">llms.txt</a>
+</p>
 
 ---
 
-## 30-Second Quickstart
+## Quickstart
 
 ```bash
-# 1. Inspect available local & cloud channels
+# Inspect local BYO-Key & ShowInAI Cloud channels
 npx -y postzebra channels
 
-# 2. Validate title, tags, canonical URL & char limits
-npx -y postzebra validate \
-  --channels devto,bluesky,wordpress \
-  --title "Shipping Our Q1 Benchmark" \
-  --body ./post.md
+# Validate titles, tags, canonical URLs & platform limits
+npx -y postzebra validate --channels devto,bluesky --title "Launch" --body ./post.md
 
-# 3. Publish locally with your own API keys (free forever)
-export DEVTO_API_KEY="your_key"
-export BLUESKY_HANDLE="you.bsky.social"
-export BLUESKY_APP_PASSWORD="your_app_password"
-
-npx -y postzebra publish \
-  --channels devto,bluesky \
-  --title "Shipping Our Q1 Benchmark" \
-  --body ./post.md \
-  --tags ai,devtools
+# Publish across channels in one command (free local mode)
+npx -y postzebra publish --channels devto,bluesky --title "Launch" --body ./post.md --tags ai,devtools
 ```
 
 ---
 
-## Connect to Claude Code, OpenClaw & Cursor (MCP)
+## MCP Setup (Claude Code, OpenClaw & Cursor)
 
-### Option 1: Local Stdio MCP (Free BYO-Key Mode — 9 Channels)
+### Local Stdio MCP (MIT · Free · 9 Channels)
+
 ```json
 {
   "mcpServers": {
@@ -49,7 +51,8 @@ npx -y postzebra publish \
 }
 ```
 
-### Option 2: Hosted ShowInAI Cloud (25+ Managed OAuth Channels)
+### ShowInAI Cloud Managed OAuth (25+ Channels)
+
 Skip developer app reviews on X, LinkedIn, YouTube, Instagram, Threads, Shopify, and Webflow:
 
 ```bash
@@ -57,7 +60,8 @@ npx -y postzebra login --token ac_live_showinai_...
 npx -y postzebra publish --channels x,linkedin,wordpress,youtube --title "Launch" --body ./post.md --mode cloud
 ```
 
-Or plug our Streamable HTTP MCP endpoint straight into Claude Code / OpenClaw / Cursor:
+Or connect any MCP client directly to the hosted Streamable HTTP endpoint ([docs](https://www.showinai.com/features/mcp-indexnow-integrations/)):
+
 ```json
 {
   "mcpServers": {
@@ -73,22 +77,26 @@ Or plug our Streamable HTTP MCP endpoint straight into Claude Code / OpenClaw / 
 
 ---
 
-## Local Open-Source vs. ShowInAI Cloud
+## Supported Platforms: Local vs. ShowInAI Cloud
 
-| Capability | PostZebra Local (MIT · Free) | ShowInAI Cloud |
+| Category | PostZebra Local (MIT · Free) | [ShowInAI Cloud](https://www.showinai.com/features/agent-multi-platform-publishing/) |
 | :--- | :--- | :--- |
 | **Setup** | `npx -y postzebra` (zero DB/Docker) | 1-click OAuth, zero developer apps |
-| **Developer & CMS APIs** | Dev.to, Hashnode, Ghost, WordPress, GitHub PR | + Shopify, Webflow, HubSpot |
+| **Blogs & CMS** | Dev.to, Hashnode, Ghost, WordPress, GitHub PR | + Shopify, Webflow, HubSpot, Medium, Substack |
 | **Social & Community** | Bluesky, Mastodon, Discord, Telegram | + X, LinkedIn, Threads, Instagram, Facebook, Pinterest, Reddit, Tumblr |
-| **Video, Podcasts & No-API** | — | YouTube, Vimeo, Spotify/Apple Podcasts, Medium & Substack sandboxes |
-| **Content Factory** | Bring your own copy/files | Multi-modal articles, graphics, podcasts & walkthrough videos from a URL |
-| **Post-Publish Proof** | Immediate API response | 48-hour anonymous live link checks + AI search citation & GA4 attribution |
+| **Video & Podcasts** | — | YouTube, Vimeo, Spotify & Apple Podcasts |
+| **Verification & GEO** | Immediate API response | 48-hour live URL verification + AI citation & GA4 traffic attribution |
 
 ---
 
-## Environment Variables (Local BYO-Key Mode)
+## Agent Skill (`SKILL.md`)
 
-| Platform ID | Required Environment Variables |
+Drop [`SKILL.md`](./SKILL.md) into your Claude Code, OpenClaw, or Cursor skills directory so agents validate copy, split threads, and cross-post on command.
+
+<details>
+<summary><strong>Local Environment Variables (9 BYO-Key Adapters)</strong></summary>
+
+| Platform | Required Environment Variables |
 | :--- | :--- |
 | `devto` | `DEVTO_API_KEY` |
 | `hashnode` | `HASHNODE_TOKEN`, `HASHNODE_PUBLICATION_ID` |
@@ -100,15 +108,20 @@ Or plug our Streamable HTTP MCP endpoint straight into Claude Code / OpenClaw / 
 | `telegram` | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` |
 | `github_pr` | `GITHUB_TOKEN`, `GITHUB_REPO` (`owner/repo`) *(optional `GITHUB_BASE_BRANCH`)* |
 
----
-
-## Agent Skill (`SKILL.md`)
-
-Drop [`SKILL.md`](./SKILL.md) into your Claude Code, OpenClaw, or Cursor skills directory so your agent automatically validates and cross-posts on command.
+</details>
 
 ---
 
-## Development & Tests
+## ShowInAI Ecosystem
+
+- **[PostZebra](https://postzebra.com/)** — Official homepage, CLI quickstart, and [`llms.txt`](https://postzebra.com/llms.txt)
+- **[ShowInAI](https://www.showinai.com/)** — AI Search Visibility (GEO), Content Studio & Omnichannel Distribution
+- **[Agent Multi-Platform Publishing](https://www.showinai.com/features/agent-multi-platform-publishing/)** — 25+ managed OAuth channels, approval gates, and 48-hour live verification
+- **[Hosted MCP & REST API](https://www.showinai.com/features/mcp-indexnow-integrations/)** — Live AI citations, GA4 AI referrals, and cloud publishing tools over OAuth 2.1
+
+---
+
+## Development
 
 ```bash
 npm install
@@ -118,4 +131,4 @@ npm test
 
 ## License
 
-MIT — Built by [ShowInAI](https://www.showinai.com).
+MIT — Built by [ShowInAI](https://www.showinai.com/).
