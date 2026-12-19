@@ -53,6 +53,7 @@ export async function publishViaShowInAICloud(
       tags: req.tags ?? [],
       canonical_url: req.canonicalUrl,
       draft: Boolean(req.draft),
+      ...(req.scheduledAt ? { scheduled_at: req.scheduledAt } : {}),
     }),
   });
 

@@ -3,10 +3,12 @@ import test from "node:test";
 import { AdapterRegistry } from "../src/adapters/registry.js";
 import {
   basicMarkdownToHtml,
+  detectSecretLeak,
   formatShortSocialBody,
   normalizeTags,
   splitIntoThread,
   validatePublishRequest,
+  validateSafeGitHubFilePath,
 } from "../src/validator.js";
 
 test("normalizeTags deduplicates and cleans symbols", () => {
@@ -53,4 +55,32 @@ test("basicMarkdownToHtml escapes raw HTML and converts headings and links", () 
   assert.ok(html.includes("<strong>bold</strong>"));
   assert.ok(html.includes('<a href="https://postzebra.com">site</a>'));
   assert.equal(html.includes("<script>"), false);
+});
+
+test("security guards block secret leaks, unsafe github_pr paths, SSRF URLs, and invalid schedules", () => {
+  const reg = new AdapterRegistry();
+  const fakeKey = ["ac_live_", "showinai_0123456789abcdef"].join("");
+  assert.equal(detectSecretLeak(`token=${fakeKey}`), "workspace_api_key");
+  assert.equal(detectSecretLeak("Clean post about OAuth and MCP"), null);
+
+  assert.equal(validateSafeGitHubFilePath(".github/workflows/ci.yml").ok, false);
+  assert.equal(validateSafeGitHubFilePath("../secrets.md").ok, false);
+  assert.equal(validateSafeGitHubFilePath("src/index.ts").ok, false);
+  assert.equal(validateSafeGitHubFilePath("posts/2026-launch.md").ok, true);
+
+  const issues = validatePublishRequest(
+    {
+      title: "Launch",
+      body: `leaked ${fakeKey}`,
+      canonicalUrl: "https://127.0.0.1/admin",
+      filePath: ".github/workflows/pwn.yml",
+      scheduledAt: "2020-01-01T00:00:00Z",
+    },
+    [reg.getDescriptor("github_pr")!]
+  );
+  const codes = new Set(issues.map((i) => i.code));
+  assert.ok(codes.has("SECRET_LEAK_BLOCKED"));
+  assert.ok(codes.has("INVALID_CANONICAL_URL"));
+  assert.ok(codes.has("UNSAFE_FILE_PATH"));
+  assert.ok(codes.has("INVALID_SCHEDULED_AT"));
 });

@@ -83,27 +83,153 @@ export function formatShortSocialBody(req: PublishRequest, maxChars: number): st
   return combined.slice(0, Math.max(1, maxChars - 1)).trimEnd() + "…";
 }
 
+export function detectSecretLeak(text: string): string | null {
+  if (!text) return null;
+  const pemMarkers = [
+    "-----BEGIN PRIVATE KEY-----",
+    "-----BEGIN RSA PRIVATE KEY-----",
+    "-----BEGIN OPENSSH PRIVATE KEY-----",
+    "-----BEGIN EC PRIVATE KEY-----",
+    "-----BEGIN PGP PRIVATE KEY BLOCK-----",
+  ];
+  for (const m of pemMarkers) {
+    if (text.includes(m)) return "private_key_pem";
+  }
+  const patterns: Array<[RegExp, string]> = [
+    [/(?:^|[^A-Za-z0-9_.-])ac_(?:live|test)_[A-Za-z0-9_.-]{16,}/, "workspace_api_key"],
+    [/(?:^|[^A-Za-z0-9_.-])sk-(?:proj|ant)-[A-Za-z0-9_-]{20,}/, "llm_api_key"],
+    [/(?:^|[^A-Za-z0-9_.-])(?:sk|rk)_live_[A-Za-z0-9]{16,}/, "payment_secret_key"],
+    [/(?:^|[^A-Za-z0-9_.-])(?:ghp|gho|ghu|ghs)_[A-Za-z0-9]{20,}/, "github_token"],
+    [/(?:^|[^A-Za-z0-9_.-])github_pat_[A-Za-z0-9_]{24,}/, "github_token"],
+    [/(?:^|[^A-Za-z0-9_.-])xox[baprs]-[A-Za-z0-9-]{20,}/, "slack_token"],
+    [/(?:^|[^A-Za-z0-9_.-])AKIA[0-9A-Z]{16}(?:$|[^A-Za-z0-9])/, "aws_access_key"],
+    [/(?:^|[^A-Za-z0-9_.-])AIza[0-9A-Za-z_-]{32,}/, "google_api_key"],
+    [/Bearer\s+eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/, "bearer_jwt"],
+  ];
+  for (const [re, label] of patterns) {
+    if (re.test(text)) return label;
+  }
+  return null;
+}
+
+export function validateSafeGitHubFilePath(rawPath: string): { ok: true; normalized: string } | { ok: false; error: string } {
+  const cleaned = rawPath.trim().replace(/^\/+/, "");
+  if (!cleaned) return { ok: false, error: "filePath must not be empty" };
+  if (cleaned.includes("\\") || cleaned.includes("\0") || cleaned.includes("..")) {
+    return { ok: false, error: "filePath must not contain path traversal ('..'), backslashes, or null bytes" };
+  }
+  const segments = cleaned.split("/");
+  for (const seg of segments) {
+    if (!seg || seg === "." || seg === ".." || seg.startsWith(".")) {
+      return {
+        ok: false,
+        error: "filePath must not target hidden directories or dotfiles (such as .github/workflows or .git)",
+      };
+    }
+  }
+  if (!/\.(?:md|mdx)$/i.test(cleaned)) {
+    return { ok: false, error: "filePath for github_pr must end with .md or .mdx" };
+  }
+  return { ok: true, normalized: cleaned };
+}
+
 export function validatePublishRequest(
   req: PublishRequest,
   descriptors: PlatformDescriptor[]
 ): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
   const body = (req.body ?? "").trim();
+  const primaryPlatform = descriptors[0]?.id ?? "devto";
+
+  const titleLeak = req.title ? detectSecretLeak(req.title) : null;
+  if (titleLeak) {
+    issues.push({
+      platform: primaryPlatform,
+      severity: "error",
+      code: "SECRET_LEAK_BLOCKED",
+      message: `Blocked potential credential leak (${titleLeak}) in title.`,
+    });
+  }
+  const bodyLeak = detectSecretLeak(body);
+  if (bodyLeak) {
+    issues.push({
+      platform: primaryPlatform,
+      severity: "error",
+      code: "SECRET_LEAK_BLOCKED",
+      message: `Blocked potential credential leak (${bodyLeak}) in body.`,
+    });
+  }
+
+  if (req.scheduledAt) {
+    const parsedMs = Date.parse(req.scheduledAt);
+    if (!Number.isFinite(parsedMs)) {
+      issues.push({
+        platform: primaryPlatform,
+        severity: "error",
+        code: "INVALID_SCHEDULED_AT",
+        message: "scheduledAt must be a valid ISO-8601 / RFC 3339 timestamp (e.g. 2026-12-25T15:00:00Z).",
+      });
+    } else {
+      const now = Date.now();
+      if (parsedMs < now + 30_000) {
+        issues.push({
+          platform: primaryPlatform,
+          severity: "error",
+          code: "INVALID_SCHEDULED_AT",
+          message: "scheduledAt must be at least 30 seconds in the future.",
+        });
+      } else if (parsedMs > now + 90 * 86_400_000) {
+        issues.push({
+          platform: primaryPlatform,
+          severity: "error",
+          code: "INVALID_SCHEDULED_AT",
+          message: "scheduledAt must be within 90 days from now.",
+        });
+      }
+    }
+  }
+
+  if (req.filePath) {
+    const check = validateSafeGitHubFilePath(req.filePath);
+    if (!check.ok) {
+      issues.push({
+        platform: descriptors.some((d) => d.id === "github_pr") ? "github_pr" : primaryPlatform,
+        severity: "error",
+        code: "UNSAFE_FILE_PATH",
+        message: check.error,
+      });
+    }
+  }
 
   if (req.canonicalUrl) {
     try {
       const parsed = new URL(req.canonicalUrl);
+      const host = parsed.hostname.toLowerCase();
+      const isPrivateHost =
+        host === "localhost" ||
+        host.endsWith(".localhost") ||
+        host.endsWith(".local") ||
+        host.endsWith(".internal") ||
+        host.endsWith(".lan") ||
+        /^(?:127\.|10\.|192\.168\.|169\.254\.|172\.(?:1[6-9]|2\d|3[01])\.|0\.|\[?::1\]?$)/.test(host);
       if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
         issues.push({
-          platform: descriptors[0]?.id ?? "devto",
+          platform: primaryPlatform,
           severity: "error",
           code: "INVALID_CANONICAL_URL",
           message: "canonicalUrl must use http:// or https://",
         });
+      } else if (isPrivateHost || parsed.username || parsed.password) {
+        issues.push({
+          platform: primaryPlatform,
+          severity: "error",
+          code: "INVALID_CANONICAL_URL",
+          message: "canonicalUrl must target a public host without embedded credentials",
+        });
       }
     } catch {
       issues.push({
-        platform: descriptors[0]?.id ?? "devto",
+        platform: primaryPlatform,
         severity: "error",
         code: "INVALID_CANONICAL_URL",
         message: `Invalid canonicalUrl: ${req.canonicalUrl}`,

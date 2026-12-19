@@ -81,9 +81,10 @@ const TOOL_DEFINITIONS = [
         tags: { type: "array", items: { type: "string" } },
         canonical_url: { type: "string" },
         draft: { type: "boolean", default: false },
+        scheduled_at: { type: "string", description: "Optional future UTC RFC 3339 timestamp (<= 90d) for scheduled cloud publishing." },
         dry_run: { type: "boolean", default: false },
         mode: { type: "string", enum: ["auto", "local", "cloud"], default: "auto" },
-        file_path: { type: "string", description: "Target markdown path when publishing via github_pr." },
+        file_path: { type: "string", description: "Target markdown path (.md/.mdx) when publishing via github_pr." },
       },
       additionalProperties: false,
     },
@@ -314,9 +315,28 @@ export function createMcpHandler(deps: McpDependencies = {}) {
             tags: Array.isArray(args.tags) ? args.tags.map(String) : undefined,
             canonicalUrl: typeof args.canonical_url === "string" ? args.canonical_url : undefined,
             draft: Boolean(args.draft),
+            scheduledAt: typeof args.scheduled_at === "string" ? args.scheduled_at : undefined,
             dryRun: Boolean(args.dry_run),
             filePath: typeof args.file_path === "string" ? args.file_path : undefined,
           };
+          const isReadOnly =
+            env.POSTZEBRA_READ_ONLY === "1" ||
+            String(env.POSTZEBRA_READ_ONLY || "").toLowerCase() === "true";
+          if (isReadOnly && !req.dryRun) {
+            return {
+              jsonrpc: "2.0",
+              id,
+              result: {
+                isError: true,
+                content: [
+                  {
+                    type: "text",
+                    text: "POSTZEBRA_READ_ONLY is enabled: live publish_post calls are blocked. Pass dry_run=true or disable POSTZEBRA_READ_ONLY to publish.",
+                  },
+                ],
+              },
+            };
+          }
           const descriptors = channels.map((c) => registry.getDescriptor(c)!);
           const issues = validatePublishRequest(req, descriptors);
           const errors = issues.filter((i) => i.severity === "error");

@@ -1,4 +1,5 @@
 import type { AdapterContext, ChannelAdapter, PlatformDescriptor, PublishRequest, PublishResult } from "../types.js";
+import { validateSafeGitHubFilePath } from "../validator.js";
 
 const DESCRIPTOR: PlatformDescriptor = {
   id: "github_pr",
@@ -54,7 +55,18 @@ export class GitHubPrAdapter implements ChannelAdapter {
     const slug = slugify(title);
     const ts = Date.now().toString(36);
     const branch = `${req.branchPrefix || "postzebra"}/${slug}-${ts}`;
-    const targetPath = (req.filePath || `posts/${slug}.md`).replace(/^\/+/, "");
+    const rawTargetPath = req.filePath || `posts/${slug}.md`;
+    const safePath = validateSafeGitHubFilePath(rawTargetPath);
+    if (!safePath.ok) {
+      return {
+        platform: "github_pr",
+        mode: "local",
+        ok: false,
+        status: "error",
+        error: `Unsafe github_pr target path rejected: ${safePath.error}`,
+      };
+    }
+    const targetPath = safePath.normalized;
 
     const refRes = await ctx.fetchImpl(`${apiBase}/git/ref/heads/${encodeURIComponent(baseBranch)}`, {
       method: "GET",

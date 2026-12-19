@@ -30,8 +30,10 @@ Publish Options:
   --canonical      Canonical source URL
   --file-path      Target markdown path for github_pr (default: posts/<slug>.md)
   --draft          Publish as draft where supported
+  --schedule       Future UTC RFC 3339 timestamp for scheduled cloud publish (e.g. 2026-12-25T15:00:00Z)
   --dry-run        Validate and simulate without network calls
   --mode           auto (default) | local | cloud
+  --read-only      (for mcp) Block live publish_post calls while allowing validate/dry_run
   --json           Output machine-readable JSON
 
 Local BYO-Key Channels (9, free forever):
@@ -88,9 +90,38 @@ function parseFlags(argv: string[]): { positional: string[]; flags: Record<strin
   return { positional, flags };
 }
 
+function isSensitiveBodyFilePath(filePath: string): boolean {
+  const resolved = path.resolve(filePath);
+  const base = path.basename(resolved).toLowerCase();
+  const normalized = resolved.replace(/\\/g, "/").toLowerCase();
+  if (
+    base === ".env" ||
+    base.startsWith(".env.") ||
+    base.endsWith(".pem") ||
+    base.endsWith(".key") ||
+    base === "id_rsa" ||
+    base === "id_ed25519" ||
+    base === "credentials"
+  ) {
+    return true;
+  }
+  if (
+    normalized.includes("/.ssh/") ||
+    normalized.includes("/.aws/") ||
+    normalized.includes("/.postzebra/") ||
+    normalized.startsWith("/etc/")
+  ) {
+    return true;
+  }
+  return false;
+}
+
 function resolveBodyInput(rawBody: string): string {
   const trimmed = rawBody.trim();
   if (trimmed && !trimmed.includes("\n") && fs.existsSync(trimmed) && fs.statSync(trimmed).isFile()) {
+    if (isSensitiveBodyFilePath(trimmed)) {
+      throw new Error(`Refusing to read sensitive file path as post body: ${trimmed}`);
+    }
     return fs.readFileSync(path.resolve(trimmed), "utf8");
   }
   return rawBody;
@@ -118,7 +149,8 @@ export async function runCli(
   const asJson = Boolean(flags.json);
 
   if (cmd === "mcp") {
-    startMcpStdioServer({ registry, env, fetchImpl });
+    const mcpEnv = flags["read-only"] ? { ...env, POSTZEBRA_READ_ONLY: "1" } : env;
+    startMcpStdioServer({ registry, env: mcpEnv, fetchImpl });
     return 0;
   }
 
@@ -209,7 +241,13 @@ export async function runCli(
     }
     const channels = rawChannels as PlatformId[];
     const bodyArg = typeof flags.body === "string" ? flags.body : "";
-    const body = resolveBodyInput(bodyArg);
+    let body: string;
+    try {
+      body = resolveBodyInput(bodyArg);
+    } catch (err) {
+      console.error(`Error: ${err instanceof Error ? err.message : String(err)}`);
+      return 1;
+    }
     const req: PublishRequest = {
       title: typeof flags.title === "string" ? flags.title : undefined,
       body,
@@ -220,6 +258,7 @@ export async function runCli(
       canonicalUrl: typeof flags.canonical === "string" ? flags.canonical : undefined,
       filePath: typeof flags["file-path"] === "string" ? flags["file-path"] : undefined,
       draft: Boolean(flags.draft),
+      scheduledAt: typeof flags.schedule === "string" ? flags.schedule : undefined,
       dryRun: Boolean(flags["dry-run"]),
     };
 

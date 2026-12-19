@@ -38,6 +38,7 @@ export interface PublishRequest {
   tags?: string[];
   canonicalUrl?: string;
   draft?: boolean;
+  scheduledAt?: string;
   filePath?: string;
   branchPrefix?: string;
   dryRun?: boolean;

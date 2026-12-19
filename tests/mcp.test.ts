@@ -73,3 +73,52 @@ test("MCP publish_post routes cloud-only channels to ShowInAI Cloud", async () =
   assert.equal(data.results[0].ok, true);
   assert.equal(data.results[0].mode, "cloud");
 });
+
+test("MCP POSTZEBRA_READ_ONLY blocks live publish_post while allowing dry_run and scheduled_at forwards to cloud", async () => {
+  const roHandle = createMcpHandler({ env: { POSTZEBRA_READ_ONLY: "1" } });
+  const blocked = await roHandle({
+    jsonrpc: "2.0",
+    id: 6,
+    method: "tools/call",
+    params: {
+      name: "publish_post",
+      arguments: { channels: ["linkedin"], body: "Should be blocked in read-only mode" },
+    },
+  });
+  assert.equal((blocked?.result as { isError?: boolean }).isError, true);
+
+  const allowedDry = await roHandle({
+    jsonrpc: "2.0",
+    id: 7,
+    method: "tools/call",
+    params: {
+      name: "publish_post",
+      arguments: { channels: ["linkedin"], body: "Dry run works in read-only mode", dry_run: true },
+    },
+  });
+  assert.equal((allowedDry?.result as { isError?: boolean }).isError, false);
+
+  let sentBody = "";
+  const futureIso = new Date(Date.now() + 3600_000).toISOString();
+  const schedHandle = createMcpHandler({
+    env: { SHOWINAI_API_TOKEN: "ac_live_showinai_test" },
+    fetchImpl: async (_url, init) => {
+      sentBody = String(init?.body ?? "");
+      return new Response(
+        JSON.stringify({ results: [{ channel: "linkedin", ok: true, status: "queued", id: "dlv_2" }] }),
+        { status: 200, headers: { "Content-Type": "application/json" } }
+      );
+    },
+  });
+  const schedResp = await schedHandle({
+    jsonrpc: "2.0",
+    id: 8,
+    method: "tools/call",
+    params: {
+      name: "publish_post",
+      arguments: { channels: ["linkedin"], body: "Scheduled post", scheduled_at: futureIso },
+    },
+  });
+  assert.equal((schedResp?.result as { isError?: boolean }).isError, false);
+  assert.ok(sentBody.includes(futureIso));
+});
