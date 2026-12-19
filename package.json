@@ -7,7 +7,7 @@
   "homepage": "https://postzebra.com",
   "repository": {
     "type": "git",
-    "url": "https://github.com/postzebra/postzebra.git"
+    "url": "git+https://github.com/postzebra/postzebra.git"
   },
   "bugs": {
     "url": "https://github.com/postzebra/postzebra/issues"
@@ -28,7 +28,7 @@
     "showinai"
   ],
   "bin": {
-    "postzebra": "./dist/cli.js"
+    "postzebra": "dist/cli.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
