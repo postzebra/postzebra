@@ -1,14 +1,21 @@
 # PostZebra
 
-> Open-source multi-platform publishing CLI & MCP server for AI agents (Claude Code, OpenClaw, Cursor, Codex, ChatGPT), built by ShowInAI.
+> Lightweight, zero-dependency multi-platform publishing MCP server & CLI for AI agents (Claude Code, OpenClaw, Cursor, Codex, ChatGPT), built by ShowInAI. No Docker, no database, safe by default.
 
 - Homepage: https://postzebra.com/
+- npm Package (`0` runtime dependencies): https://www.npmjs.com/package/postzebra
 - GitHub Repository (MIT): https://github.com/postzebra/postzebra
-- Managed OAuth Cloud (25+ Platforms, Content Studio & 48h Live Verification): https://www.showinai.com/features/agent-multi-platform-publishing/
+- Managed OAuth Cloud (25+ Platforms, Scheduling & 48h Live Verification): https://www.showinai.com/features/agent-multi-platform-publishing/
 - Hosted Remote MCP Server: https://mcp.showinai.com/mcp
+
+## Built-in Security Guardrails
+- Secret-leak DLP scanner blocking API keys, JWTs, bearer tokens, and PEM private keys before dispatch
+- Sensitive path blocker refusing `--body` reads on `.env`, `~/.ssh`, `~/.aws`, `~/.postzebra`, and `*.pem` / `*.key`
+- GitHub PR path guard blocking `..` traversal and `.github/workflows/` writes
+- `--read-only` / `POSTZEBRA_READ_ONLY=1` MCP flag for audit-only agent sessions
 
 ## Local Free BYO-Key Channels (9)
 - devto, hashnode, ghost, wordpress, bluesky, mastodon, discord, telegram, github_pr
 
-## ShowInAI Cloud Managed OAuth Channels (17+)
-- x, linkedin, threads, instagram, facebook, pinterest, reddit, youtube, vimeo, shopify, webflow, hubspot, tumblr, medium, substack, spotify_podcast, apple_podcast
+## ShowInAI Cloud Managed OAuth Channels (MCP & CLI)
+- x, linkedin, threads, instagram, facebook, pinterest, reddit, vimeo, shopify, webflow, hubspot, tumblr, medium, substack

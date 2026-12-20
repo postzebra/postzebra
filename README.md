@@ -1,44 +1,37 @@
 <p align="center">
   <a href="https://postzebra.com/">
-    <img src="https://postzebra.com/og-image.png" alt="PostZebra — Multi-Platform Publishing CLI & MCP Server for AI Agents" width="100%" />
+    <img src="https://postzebra.com/og-image.png" alt="PostZebra — Publish everywhere. Zero bloat." width="100%" />
   </a>
 </p>
 
 <h1 align="center">PostZebra</h1>
 
 <p align="center">
-  <strong>Open-source multi-platform publishing CLI &amp; MCP server for AI agents.</strong><br />
-  Publish from Claude Code, OpenClaw, or Cursor across developer blogs, CMS, and social channels — zero runtime dependencies.
+  <strong>Publish everywhere. Zero bloat.</strong><br />
+  The lightweight, zero-dependency publishing MCP &amp; CLI for Claude Code, OpenClaw, Cursor, and ChatGPT.<br />
+  Simple to run. Safe by default.
+</p>
+
+<p align="center">
+  <code>0 dependencies</code> &nbsp;·&nbsp;
+  <code>No Docker or DB</code> &nbsp;·&nbsp;
+  <code>Secret-leak DLP</code> &nbsp;·&nbsp;
+  <code>MIT License</code>
 </p>
 
 <p align="center">
   <a href="https://postzebra.com/">Website</a> &nbsp;·&nbsp;
+  <a href="https://www.npmjs.com/package/postzebra">npm</a> &nbsp;·&nbsp;
   <a href="https://www.showinai.com/features/agent-multi-platform-publishing/">ShowInAI Cloud (25+ OAuth)</a> &nbsp;·&nbsp;
-  <a href="https://www.showinai.com/features/mcp-indexnow-integrations/">Hosted MCP</a> &nbsp;·&nbsp;
   <a href="./SKILL.md">SKILL.md</a> &nbsp;·&nbsp;
   <a href="https://postzebra.com/llms.txt">llms.txt</a>
 </p>
 
 ---
 
-## Quickstart
+## Connect MCP in 10 Seconds
 
-```bash
-# Inspect local BYO-Key & ShowInAI Cloud channels
-npx -y postzebra channels
-
-# Validate titles, tags, canonical URLs & platform limits
-npx -y postzebra validate --channels devto,bluesky --title "Launch" --body ./post.md
-
-# Publish across channels in one command (free local mode)
-npx -y postzebra publish --channels devto,bluesky --title "Launch" --body ./post.md --tags ai,devtools
-```
-
----
-
-## MCP Setup (Claude Code, OpenClaw & Cursor)
-
-### Local Stdio MCP (MIT · Free · 9 Channels)
+Drop this into Claude Code, OpenClaw, or Cursor — **0 runtime dependencies**, no Docker, no Postgres, no Redis:
 
 ```json
 {
@@ -51,16 +44,45 @@ npx -y postzebra publish --channels devto,bluesky --title "Launch" --body ./post
 }
 ```
 
-### ShowInAI Cloud Managed OAuth (25+ Channels)
+Or run directly from your terminal:
 
-Skip developer app reviews on X, LinkedIn, YouTube, Instagram, Threads, Shopify, and Webflow:
+```bash
+# 1. Inspect available local & cloud channels
+npx -y postzebra channels
+
+# 2. Validate copy, tags, limits & scan for leaked secrets (dry-run)
+npx -y postzebra validate --channels devto,bluesky --title "Launch" --body ./post.md
+
+# 3. Publish in one command
+npx -y postzebra publish --channels devto,bluesky --title "Launch" --body ./post.md --tags ai,devtools
+```
+
+---
+
+## Why PostZebra
+
+- **`0` runtime dependencies** — Pure TypeScript on Node 20+ native `fetch`. Verify with `npm view postzebra dependencies`.
+- **Validate, then publish** — Pre-flight checks character limits, canonical URLs, and thread splits before anything goes live.
+- **Safe by default for AI agents** — Built-in secret-leak DLP scanner, sensitive path blocker (`.env`, `~/.ssh`, `*.pem`), `.github/workflows/` PR lock, and `--read-only` MCP mode (`npx -y postzebra mcp --read-only`).
+- **Start local, scale to cloud** — 9 free local BYO-Key adapters out of the box; switch to 25+ managed OAuth channels & scheduling with one login.
+
+---
+
+## Scale to ShowInAI Cloud (25+ Managed OAuth Channels)
+
+Skip developer app reviews on X, LinkedIn, Instagram, Threads, Reddit, Shopify, and Webflow — with timed scheduling (`--schedule`) and 48-hour live URL verification:
 
 ```bash
 npx -y postzebra login --token ac_live_showinai_...
-npx -y postzebra publish --channels x,linkedin,wordpress,youtube --title "Launch" --body ./post.md --mode cloud
+npx -y postzebra publish \
+  --channels x,linkedin,wordpress \
+  --title "Launch" \
+  --body ./post.md \
+  --schedule 2026-12-25T15:00:00Z \
+  --mode cloud
 ```
 
-Or connect any MCP client directly to the hosted Streamable HTTP endpoint ([docs](https://www.showinai.com/features/mcp-indexnow-integrations/)):
+Or connect directly to the hosted Streamable HTTP MCP endpoint ([docs](https://www.showinai.com/features/mcp-indexnow-integrations/)):
 
 ```json
 {
@@ -77,21 +99,29 @@ Or connect any MCP client directly to the hosted Streamable HTTP endpoint ([docs
 
 ---
 
-## Supported Platforms: Local vs. ShowInAI Cloud
+## Local vs. ShowInAI Cloud
 
-| Category | PostZebra Local (MIT · Free) | [ShowInAI Cloud](https://www.showinai.com/features/agent-multi-platform-publishing/) |
+| | PostZebra Local (MIT · Free) | [ShowInAI Cloud](https://www.showinai.com/features/agent-multi-platform-publishing/) |
 | :--- | :--- | :--- |
-| **Setup** | `npx -y postzebra` (zero DB/Docker) | 1-click OAuth, zero developer apps |
+| **Runtime** | `npx -y postzebra` (`0` deps, no Docker/DB) | 1-click managed OAuth, zero developer apps |
 | **Blogs & CMS** | Dev.to, Hashnode, Ghost, WordPress, GitHub PR | + Shopify, Webflow, HubSpot, Medium, Substack |
 | **Social & Community** | Bluesky, Mastodon, Discord, Telegram | + X, LinkedIn, Threads, Instagram, Facebook, Pinterest, Reddit, Tumblr |
-| **Video & Podcasts** | — | YouTube, Vimeo, Spotify & Apple Podcasts |
-| **Verification & GEO** | Immediate API response | 48-hour live URL verification + AI citation & GA4 traffic attribution |
+| **Scheduling & Safety** | Dry-run, DLP secret scan, `--read-only` MCP | + `--schedule` queue, human approval gates, workspace-scoped keys |
+| **Post-Publish Proof** | Immediate API response | 48-hour live URL verification + AI citation & GA4 traffic attribution |
 
 ---
 
-## Agent Skill (`SKILL.md`)
+## Under the Hood (Details)
 
-Drop [`SKILL.md`](./SKILL.md) into your Claude Code, OpenClaw, or Cursor skills directory so agents validate copy, split threads, and cross-post on command.
+<details>
+<summary><strong>Built-in Security Guardrails</strong></summary>
+
+- **Secret-leak DLP scanner**: Blocks accidental publication of API keys (`sk-`, `ghp_`, `ac_live_`, AWS keys, JWTs, PEM private keys) before any network call, with zero secret echo in errors.
+- **Sensitive path lock**: `--body` refuses to read `.env`, `~/.ssh`, `~/.aws`, `~/.postzebra`, or `*.pem` / `*.key` files to defend against prompt-injection exfiltration.
+- **GitHub PR safety**: Rejects `..` path traversal and refuses writes to `.github/workflows/`.
+- **Read-only MCP mode**: Pass `--read-only` or set `POSTZEBRA_READ_ONLY=1` to restrict MCP sessions strictly to channel inspection and validation.
+
+</details>
 
 <details>
 <summary><strong>Local Environment Variables (9 BYO-Key Adapters)</strong></summary>
@@ -110,24 +140,20 @@ Drop [`SKILL.md`](./SKILL.md) into your Claude Code, OpenClaw, or Cursor skills 
 
 </details>
 
----
+<details>
+<summary><strong>Agent Skill (<code>SKILL.md</code>) &amp; Development</strong></summary>
 
-## ShowInAI Ecosystem
-
-- **[PostZebra](https://postzebra.com/)** — Official homepage, CLI quickstart, and [`llms.txt`](https://postzebra.com/llms.txt)
-- **[ShowInAI](https://www.showinai.com/)** — AI Search Visibility (GEO), Content Studio & Omnichannel Distribution
-- **[Agent Multi-Platform Publishing](https://www.showinai.com/features/agent-multi-platform-publishing/)** — 25+ managed OAuth channels, approval gates, and 48-hour live verification
-- **[Hosted MCP & REST API](https://www.showinai.com/features/mcp-indexnow-integrations/)** — Live AI citations, GA4 AI referrals, and cloud publishing tools over OAuth 2.1
-
----
-
-## Development
+Drop [`SKILL.md`](./SKILL.md) into your Claude Code, OpenClaw, or Cursor skills directory so agents validate copy, split threads, and cross-post safely on command.
 
 ```bash
 npm install
 npm run typecheck
 npm test
 ```
+
+</details>
+
+---
 
 ## License
 

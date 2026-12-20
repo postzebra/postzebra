@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PostZebra — Multi-Platform Publishing CLI &amp; MCP for AI Agents</title>
-  <meta name="description" content="Open-source TypeScript CLI and MCP server for AI agents (Claude Code, OpenClaw, Cursor) to publish across Dev.to, WordPress, Ghost, Bluesky, Mastodon, Discord, Telegram, GitHub PRs, and 25+ ShowInAI Cloud OAuth channels.">
+  <title>PostZebra — Lightweight, Zero-Dependency Publishing MCP &amp; CLI for AI Agents</title>
+  <meta name="description" content="The lightweight, zero-dependency publishing MCP server and CLI for Claude Code, OpenClaw, Cursor, and ChatGPT. No Docker, no database, built-in secret-leak guardrails.">
   <link rel="canonical" href="https://postzebra.com/">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Cpath d='M7 10.5L25 7v3.4L7 13.9v-3.4zm0 6.2l18-3.5v3.4L7 20.1v-3.4zm0 6.2l12.5-2.4v3.4L7 26.3v-3.4z' fill='%23fff'/%3E%3C/svg%3E">
   <meta property="og:site_name" content="PostZebra">
-  <meta property="og:title" content="PostZebra — Multi-Platform Publishing CLI &amp; MCP for AI Agents">
-  <meta property="og:description" content="Zero-dependency TypeScript CLI &amp; MCP server. 9 local BYO-Key adapters + 25+ ShowInAI Cloud OAuth channels.">
+  <meta property="og:title" content="PostZebra — Publish Everywhere. Zero Bloat.">
+  <meta property="og:description" content="Lightweight, zero-dependency MCP &amp; CLI for AI agents. Simple to run, safe by default, scales to 25+ ShowInAI Cloud OAuth channels.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://postzebra.com/">
   <meta property="og:image" content="https://postzebra.com/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="PostZebra — Publish everywhere. One command. Open-source CLI &amp; MCP server for AI agents.">
+  <meta property="og:image:alt" content="PostZebra — Publish everywhere. Zero bloat. Zero-dependency publishing MCP &amp; CLI for AI agents.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="PostZebra — Multi-Platform Publishing CLI &amp; MCP for AI Agents">
-  <meta name="twitter:description" content="Zero-dependency TypeScript CLI &amp; MCP server. 9 local BYO-Key adapters + 25+ ShowInAI Cloud OAuth channels.">
+  <meta name="twitter:title" content="PostZebra — Publish Everywhere. Zero Bloat.">
+  <meta name="twitter:description" content="Zero-dependency TypeScript MCP &amp; CLI for Claude Code, OpenClaw, Cursor, and ChatGPT. Safe by default.">
   <meta name="twitter:image" content="https://postzebra.com/og-image.png">
   <script type="application/ld+json">
   {
@@ -38,7 +38,7 @@
         "image": "https://postzebra.com/og-image.png",
         "codeRepository": "https://github.com/postzebra/postzebra",
         "license": "https://opensource.org/licenses/MIT",
-        "description": "Open-source multi-platform publishing CLI and MCP server for AI agents (Claude Code, OpenClaw, Cursor) with local BYO-Key adapters and ShowInAI Cloud managed OAuth.",
+        "description": "Lightweight, zero-dependency multi-platform publishing MCP server and CLI for AI agents (Claude Code, OpenClaw, Cursor, ChatGPT) with built-in secret-leak guardrails and ShowInAI Cloud managed OAuth.",
         "creator": {
           "@type": "Organization",
           "name": "ShowInAI",
@@ -66,17 +66,23 @@
       --blue: #0071e3;
       --blue-hover: #0077ed;
       --blue-tint: rgba(0, 113, 227, 0.08);
+      --green: #15803d;
+      --green-tint: rgba(21, 128, 61, 0.09);
+      --amber: #b45309;
       --term-bg: #111214;
       --term-bar: #1a1b1e;
       --term-line: rgba(255, 255, 255, 0.08);
       --term-ink: #f5f5f7;
-      --term-muted: #86868b;
+      --term-muted: #8e8e93;
       --term-accent: #64d2ff;
       --term-str: #98e6a8;
-      --shadow-term: 0 28px 70px -20px rgba(0, 0, 0, 0.22), 0 4px 18px -4px rgba(0, 0, 0, 0.08);
+      --term-warn: #ffd60a;
+      --term-err: #ff6961;
+      --shadow-term: 0 32px 80px -24px rgba(0, 0, 0, 0.24), 0 4px 18px -4px rgba(0, 0, 0, 0.08);
       --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.03), 0 12px 32px -16px rgba(0, 0, 0, 0.06);
       --radius-xl: 22px;
       --radius-lg: 18px;
+      --radius-md: 12px;
       --radius-pill: 980px;
     }
 
@@ -118,7 +124,7 @@
       top: 0;
       z-index: 50;
       height: 52px;
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.8);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-bottom: 1px solid var(--hairline);
@@ -144,7 +150,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 26px;
       font-size: 13px;
       font-weight: 400;
       color: var(--ink-2);
@@ -174,53 +180,79 @@
       opacity: 0.86;
     }
 
-    /* Hero */
+    /* Stage 1: Hero — Pure Intent */
     .hero {
-      padding: 88px 0 96px;
+      padding: 76px 0 88px;
       text-align: center;
-      background: radial-gradient(70% 50% at 50% 0%, rgba(0, 113, 227, 0.045) 0%, rgba(255, 255, 255, 0) 70%);
+      background: radial-gradient(68% 48% at 50% 0%, rgba(0, 113, 227, 0.05) 0%, rgba(255, 255, 255, 0) 70%);
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 5px 13px;
+      gap: 8px;
+      padding: 5px 14px;
       border-radius: var(--radius-pill);
       background: var(--bg-alt);
       border: 1px solid var(--hairline);
       font-size: 12px;
       font-weight: 500;
-      letter-spacing: 0.01em;
+      letter-spacing: 0.005em;
       color: var(--ink-2);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .eyebrow-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--blue);
+      background: #22c55e;
     }
 
     h1 {
-      font-size: clamp(40px, 6.2vw, 68px);
+      font-size: clamp(42px, 6.4vw, 68px);
       font-weight: 700;
-      line-height: 1.04;
-      letter-spacing: -0.04em;
+      line-height: 1.03;
+      letter-spacing: -0.042em;
       color: var(--ink);
       max-width: 14ch;
-      margin: 0 auto 20px;
+      margin: 0 auto 18px;
     }
 
     .lead {
-      font-size: clamp(17px, 2.1vw, 21px);
+      font-size: clamp(17px, 2.05vw, 21px);
       font-weight: 400;
       line-height: 1.45;
       letter-spacing: -0.012em;
       color: var(--ink-2);
-      max-width: 44ch;
-      margin: 0 auto 34px;
+      max-width: 46ch;
+      margin: 0 auto 24px;
+    }
+
+    /* Minimal Apple Spec Strip */
+    .spec-strip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin-bottom: 30px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+
+    .spec-strip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .spec-strip .dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--hairline-strong);
     }
 
     .cta-row {
@@ -228,15 +260,15 @@
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 56px;
+      gap: 12px;
+      margin-bottom: 34px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 8px;
       height: 44px;
       padding: 0 24px;
       border-radius: var(--radius-pill);
@@ -244,6 +276,8 @@
       font-weight: 500;
       letter-spacing: -0.01em;
       transition: transform 140ms ease, background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+      cursor: pointer;
+      border: 1px solid transparent;
     }
 
     .btn:active {
@@ -259,19 +293,20 @@
       background: #000000;
     }
 
-    .btn-blue {
-      background: var(--blue);
-      color: #ffffff;
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--ink);
+      border-color: var(--hairline-strong);
     }
 
-    .btn-blue:hover {
-      background: var(--blue-hover);
+    .btn-secondary:hover {
+      background: var(--bg-alt);
     }
 
     .btn-ghost {
       background: transparent;
       color: var(--blue);
-      padding: 0 14px;
+      padding: 0 12px;
     }
 
     .btn-ghost:hover {
@@ -279,7 +314,60 @@
       text-underline-offset: 4px;
     }
 
-    /* Interactive macOS Terminal Window */
+    /* Compact Platform Icon Strip (Postiz-inspired visual proof, Apple-refined restraint) */
+    .platform-strip {
+      max-width: 680px;
+      margin: 0 auto 44px;
+    }
+
+    .platform-caption {
+      font-size: 12px;
+      color: var(--ink-3);
+      margin-bottom: 12px;
+      letter-spacing: 0.01em;
+    }
+
+    .platform-icons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .p-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 9px;
+      background: var(--bg-alt);
+      border: 1px solid var(--hairline);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .p-badge .p-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .p-badge.is-cloud {
+      background: var(--bg);
+      color: var(--ink-2);
+    }
+
+    .p-badge.is-more {
+      background: var(--blue-tint);
+      border-color: rgba(0, 113, 227, 0.16);
+      color: var(--blue);
+    }
+
+    /* Interactive macOS Showcase Window */
     .terminal-shell {
       max-width: 780px;
       margin: 0 auto;
@@ -305,7 +393,7 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      min-width: 60px;
+      min-width: 56px;
     }
 
     .traffic-lights span {
@@ -335,7 +423,7 @@
       font-family: inherit;
       font-size: 12px;
       font-weight: 500;
-      padding: 5px 14px;
+      padding: 5px 13px;
       border-radius: var(--radius-pill);
       cursor: pointer;
       transition: background-color 150ms ease, color 150ms ease;
@@ -352,36 +440,34 @@
 
     .copy-btn {
       appearance: none;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.04);
-      color: #d1d1d6;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--term-ink);
       font-family: inherit;
       font-size: 12px;
       font-weight: 500;
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: var(--radius-pill);
       cursor: pointer;
-      min-width: 64px;
-      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+      min-width: 68px;
+      transition: background-color 150ms ease, border-color 150ms ease;
     }
 
     .copy-btn:hover {
-      background: rgba(255, 255, 255, 0.1);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12);
     }
 
     .term-body {
-      padding: 24px 26px 26px;
+      padding: 22px 24px 20px;
+      font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--term-ink);
       overflow-x: auto;
     }
 
     .term-pane {
       display: none;
-      font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 13.5px;
-      line-height: 1.75;
-      color: var(--term-ink);
       white-space: pre;
     }
 
@@ -392,42 +478,63 @@
     .c-dim { color: var(--term-muted); }
     .c-cmd { color: var(--term-accent); }
     .c-str { color: var(--term-str); }
+    .c-ok { color: #30d158; }
+    .c-err { color: var(--term-err); }
+    .c-warn { color: var(--term-warn); }
 
-    /* Section Rhythm */
+    .term-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border-top: 1px solid var(--term-line);
+      font-size: 12px;
+      color: var(--term-muted);
+    }
+
+    .term-status strong {
+      color: var(--term-ink);
+      font-weight: 500;
+    }
+
+    /* Section Bands */
     .band-alt {
       background: var(--bg-alt);
       padding: 88px 0;
       border-top: 1px solid var(--hairline);
-      border-bottom: 1px solid var(--hairline);
     }
 
     .band-white {
       background: var(--bg);
-      padding: 96px 0;
+      padding: 88px 0;
+      border-top: 1px solid var(--hairline);
     }
 
     .section-head {
       text-align: center;
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto 48px;
     }
 
     .section-head h2 {
-      font-size: clamp(28px, 4vw, 40px);
+      font-size: clamp(28px, 4vw, 42px);
       font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.12;
+      line-height: 1.08;
+      letter-spacing: -0.034em;
       color: var(--ink);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .section-head p {
       font-size: 17px;
+      line-height: 1.5;
       color: var(--ink-2);
-      letter-spacing: -0.01em;
     }
 
-    /* 3 Pillars Bento */
+    /* Stage 2: 3 Apple Bento Pillars */
     .pillars {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -436,30 +543,36 @@
 
     .pillar {
       background: var(--surface);
-      border-radius: var(--radius-xl);
-      padding: 32px 28px;
       border: 1px solid var(--hairline);
+      border-radius: var(--radius-xl);
+      padding: 30px 28px;
       box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .pillar-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: var(--bg-alt);
-      border: 1px solid var(--hairline);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .pillar-num {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
       color: var(--ink);
-      margin-bottom: 20px;
+      margin-bottom: 4px;
+    }
+
+    .pillar-num.is-blue {
+      color: var(--blue);
+    }
+
+    .pillar-num.is-green {
+      color: var(--green);
     }
 
     .pillar h3 {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 600;
       letter-spacing: -0.02em;
-      margin-bottom: 8px;
       color: var(--ink);
     }
 
@@ -469,30 +582,28 @@
       color: var(--ink-2);
     }
 
-    /* Local vs Cloud 2-Column Apple Comparison */
+    /* Stage 3: Local vs Cloud Cards */
     .compare-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px;
+      gap: 20px;
+      align-items: stretch;
     }
 
     .tier-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
       border-radius: var(--radius-xl);
-      padding: 36px 32px;
+      padding: 32px 30px;
       display: flex;
       flex-direction: column;
       gap: 22px;
-    }
-
-    .tier-local {
-      background: var(--bg-alt);
-      border: 1px solid var(--hairline);
+      box-shadow: var(--shadow-card);
     }
 
     .tier-cloud {
-      background: var(--surface);
-      border: 1px solid rgba(0, 113, 227, 0.24);
-      box-shadow: 0 20px 48px -24px rgba(0, 113, 227, 0.16), 0 1px 2px rgba(0, 0, 0, 0.03);
+      border-color: rgba(0, 113, 227, 0.24);
+      background: linear-gradient(180deg, rgba(0, 113, 227, 0.03) 0%, #ffffff 38%);
     }
 
     .tier-kicker {
@@ -512,7 +623,7 @@
       font-size: 26px;
       font-weight: 700;
       letter-spacing: -0.03em;
-      line-height: 1.15;
+      color: var(--ink);
       margin-bottom: 6px;
     }
 
@@ -532,20 +643,16 @@
       align-items: center;
       padding: 5px 11px;
       border-radius: var(--radius-pill);
+      background: var(--bg-alt);
+      border: 1px solid var(--hairline);
       font-size: 12.5px;
       font-weight: 500;
-      background: #ffffff;
-      border: 1px solid var(--hairline);
       color: var(--ink);
     }
 
-    .tier-cloud .pill {
-      background: var(--bg-alt);
-      border-color: transparent;
-    }
-
-    .tier-cloud .pill-accent {
+    .pill-accent {
       background: var(--blue-tint);
+      border-color: rgba(0, 113, 227, 0.16);
       color: var(--blue);
     }
 
@@ -574,6 +681,7 @@
       flex-shrink: 0;
       background: rgba(0, 0, 0, 0.06);
       color: var(--ink);
+      font-size: 11px;
     }
 
     .tier-cloud .check-dot {
@@ -600,9 +708,167 @@
       text-underline-offset: 4px;
     }
 
+    /* Stage 4: Apple Tech Specs Progressive Disclosure */
+    .specs-stack {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    details.spec-item {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: border-color 160ms ease;
+    }
+
+    details.spec-item[open] {
+      border-color: var(--hairline-strong);
+      box-shadow: var(--shadow-card);
+    }
+
+    details.spec-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      user-select: none;
+    }
+
+    details.spec-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .spec-sum-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .spec-sum-sub {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      margin-top: 2px;
+    }
+
+    .spec-chevron {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bg-alt);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-2);
+      flex-shrink: 0;
+      transition: transform 180ms ease;
+      font-size: 14px;
+    }
+
+    details.spec-item[open] .spec-chevron {
+      transform: rotate(45deg);
+    }
+
+    .spec-body {
+      padding: 0 24px 22px;
+      border-top: 1px solid var(--hairline);
+      padding-top: 18px;
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+
+    .guard-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .guard-card {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-alt);
+      border: 1px solid var(--hairline);
+    }
+
+    .guard-card strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .guard-card p {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-2);
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .spec-table th,
+    .spec-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .spec-table th {
+      font-weight: 600;
+      color: var(--ink);
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .spec-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .spec-table .is-win {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .faq-list dt {
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .faq-list dd {
+      line-height: 1.55;
+      color: var(--ink-2);
+    }
+
+    code {
+      font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: rgba(0, 0, 0, 0.055);
+      color: var(--ink);
+    }
+
     /* Footer */
     footer {
-      background: var(--bg-alt);
+      background: var(--bg);
       border-top: 1px solid var(--hairline);
       padding: 28px 0 36px;
       font-size: 12.5px;
@@ -629,9 +895,9 @@
     }
 
     @media (max-width: 820px) {
-      .hero { padding: 64px 0 72px; }
+      .hero { padding: 56px 0 64px; }
       .band-alt, .band-white { padding: 64px 0; }
-      .pillars, .compare-grid { grid-template-columns: 1fr; }
+      .pillars, .compare-grid, .guard-grid { grid-template-columns: 1fr; }
       .nav-links { gap: 16px; }
       .hide-sm { display: none; }
       .terminal-bar { flex-wrap: wrap; }
@@ -650,8 +916,9 @@
         <span>PostZebra</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a class="hide-sm" href="#overview">Overview</a>
+        <a class="hide-sm" href="#why">Why PostZebra</a>
         <a class="hide-sm" href="#channels">Channels</a>
+        <a class="hide-sm" href="#specs">Specs</a>
         <a href="https://github.com/postzebra/postzebra" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a class="nav-cta" href="https://www.showinai.com/features/agent-multi-platform-publishing/">Cloud</a>
       </nav>
@@ -659,22 +926,56 @@
   </header>
 
   <main>
+    <!-- Stage 1: Pure Intent Hero -->
     <section class="hero">
       <div class="container">
         <div class="eyebrow">
           <span class="eyebrow-dot" aria-hidden="true"></span>
-          <span>MIT Open Source · CLI &amp; MCP</span>
+          <span>MIT Open Source · 0 Dependencies</span>
         </div>
-        <h1>Publish everywhere. One command.</h1>
-        <p class="lead">Open-source publishing CLI &amp; MCP server for Claude Code, OpenClaw, and Cursor.</p>
+        <h1>Publish everywhere. Zero bloat.</h1>
+        <p class="lead">The lightweight publishing MCP &amp; CLI for Claude Code, OpenClaw, Cursor, and ChatGPT. Simple to run. Safe by default.</p>
+
+        <div class="spec-strip" aria-label="Core guarantees">
+          <span>0 runtime dependencies</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>No Docker or database</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>Secret-leak DLP built in</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>Node 20+</span>
+        </div>
+
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/postzebra/postzebra" target="_blank" rel="noopener noreferrer">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <a class="btn btn-primary" href="#quickstart">Connect in 10 seconds</a>
+          <a class="btn btn-secondary" href="https://github.com/postzebra/postzebra" target="_blank" rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
               <path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.5 7.5 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
             </svg>
-            <span>View on GitHub</span>
+            <span>GitHub</span>
           </a>
           <a class="btn btn-ghost" href="https://www.showinai.com/features/agent-multi-platform-publishing/">ShowInAI Cloud ›</a>
+        </div>
+
+        <div class="platform-strip" aria-label="Supported publishing channels">
+          <div class="platform-caption">9 free local adapters + 25+ managed OAuth channels in ShowInAI Cloud</div>
+          <div class="platform-icons">
+            <span class="p-badge"><span class="p-dot" style="background:#0a0a0a"></span>Dev.to</span>
+            <span class="p-badge"><span class="p-dot" style="background:#21759b"></span>WordPress</span>
+            <span class="p-badge"><span class="p-dot" style="background:#15171a"></span>Ghost</span>
+            <span class="p-badge"><span class="p-dot" style="background:#0085ff"></span>Bluesky</span>
+            <span class="p-badge"><span class="p-dot" style="background:#6364ff"></span>Mastodon</span>
+            <span class="p-badge"><span class="p-dot" style="background:#24292f"></span>GitHub PR</span>
+            <span class="p-badge"><span class="p-dot" style="background:#5865f2"></span>Discord</span>
+            <span class="p-badge"><span class="p-dot" style="background:#26a5e4"></span>Telegram</span>
+            <span class="p-badge is-cloud"><span class="p-dot" style="background:#1d1d1f"></span>X</span>
+            <span class="p-badge is-cloud"><span class="p-dot" style="background:#0a66c2"></span>LinkedIn</span>
+            <span class="p-badge is-cloud"><span class="p-dot" style="background:#ff4500"></span>Reddit</span>
+            <span class="p-badge is-cloud"><span class="p-dot" style="background:#95bf47"></span>Shopify</span>
+            <span class="p-badge is-cloud"><span class="p-dot" style="background:#146ef5"></span>Webflow</span>
+            <span class="p-badge is-cloud"><span class="p-dot" style="background:#e1306c"></span>Instagram</span>
+            <span class="p-badge is-more">+15 more</span>
+          </div>
         </div>
 
         <div class="terminal-shell" id="quickstart">
@@ -685,18 +986,15 @@
               <span class="tl-green"></span>
             </div>
             <div class="term-tabs" role="tablist" aria-label="Usage mode">
-              <button class="term-tab" type="button" role="tab" aria-selected="true" data-tab="cli">CLI</button>
-              <button class="term-tab" type="button" role="tab" aria-selected="false" data-tab="mcp">MCP</button>
+              <button class="term-tab" type="button" role="tab" aria-selected="true" data-tab="mcp">MCP</button>
+              <button class="term-tab" type="button" role="tab" aria-selected="false" data-tab="cli">CLI</button>
               <button class="term-tab" type="button" role="tab" aria-selected="false" data-tab="cloud">Cloud</button>
+              <button class="term-tab" type="button" role="tab" aria-selected="false" data-tab="safety">Safety</button>
             </div>
             <button class="copy-btn" type="button" id="copy-btn">Copy</button>
           </div>
           <div class="term-body">
-            <pre class="term-pane is-active" data-pane="cli" data-raw="npx -y postzebra publish --channels devto,bluesky --title &quot;Launch&quot; --body ./post.md"><span class="c-dim">$</span> <span class="c-cmd">npx -y postzebra publish</span> \
-    --channels devto,bluesky \
-    --title <span class="c-str">"Launch"</span> \
-    --body ./post.md</pre>
-            <pre class="term-pane" data-pane="mcp" data-raw="{&quot;mcpServers&quot;:{&quot;postzebra&quot;:{&quot;command&quot;:&quot;npx&quot;,&quot;args&quot;:[&quot;-y&quot;,&quot;postzebra&quot;,&quot;mcp&quot;]}}}"><span class="c-dim">// Claude Code · OpenClaw · Cursor</span>
+            <pre class="term-pane is-active" data-pane="mcp" data-raw="{&quot;mcpServers&quot;:{&quot;postzebra&quot;:{&quot;command&quot;:&quot;npx&quot;,&quot;args&quot;:[&quot;-y&quot;,&quot;postzebra&quot;,&quot;mcp&quot;]}}}"><span class="c-dim">// Drop into Claude Code, OpenClaw, or Cursor — 0 dependencies</span>
 {
   <span class="c-cmd">"mcpServers"</span>: {
     <span class="c-cmd">"postzebra"</span>: {
@@ -705,64 +1003,70 @@
     }
   }
 }</pre>
-            <pre class="term-pane" data-pane="cloud" data-raw="npx -y postzebra login&#10;npx -y postzebra publish --channels x,linkedin,youtube --title &quot;Launch&quot; --body ./post.md --mode cloud"><span class="c-dim">$</span> <span class="c-cmd">npx -y postzebra login</span>
+            <pre class="term-pane" data-pane="cli" data-raw="npx -y postzebra publish --channels devto,bluesky --title &quot;Launch&quot; --body ./post.md"><span class="c-dim"># Validate, scan for leaked secrets, and publish in one command</span>
 <span class="c-dim">$</span> <span class="c-cmd">npx -y postzebra publish</span> \
-    --channels x,linkedin,youtube \
+    --channels devto,bluesky \
+    --title <span class="c-str">"Launch"</span> \
+    --body ./post.md</pre>
+            <pre class="term-pane" data-pane="cloud" data-raw="npx -y postzebra login&#10;npx -y postzebra publish --channels x,linkedin,wordpress --title &quot;Launch&quot; --body ./post.md --schedule 2026-12-25T15:00:00Z --mode cloud"><span class="c-dim"># Skip social app reviews — managed OAuth + timed scheduling</span>
+<span class="c-dim">$</span> <span class="c-cmd">npx -y postzebra login</span>
+<span class="c-dim">$</span> <span class="c-cmd">npx -y postzebra publish</span> \
+    --channels x,linkedin,wordpress \
     --title <span class="c-str">"Launch"</span> \
     --body ./post.md \
+    --schedule <span class="c-str">2026-12-25T15:00:00Z</span> \
     --mode cloud</pre>
+            <pre class="term-pane" data-pane="safety" data-raw="npx -y postzebra mcp --read-only"><span class="c-dim"># Built-in AI safety guardrails — active on every publish</span>
+<span class="c-dim">$</span> <span class="c-cmd">npx -y postzebra publish</span> --channels bluesky --body ./.env
+<span class="c-err">✗ BLOCKED</span>  Refusing to read sensitive path (<span class="c-warn">.env</span>)
+
+<span class="c-dim">$</span> <span class="c-cmd">npx -y postzebra publish</span> --channels x --title <span class="c-str">"Debug"</span> --body ./notes.md
+<span class="c-err">✗ BLOCKED</span>  <span class="c-warn">SECRET_LEAK_BLOCKED</span> (API key pattern detected · 0 bytes sent)
+
+<span class="c-dim"># Need audit-only agents? Lock MCP writes with one flag:</span>
+<span class="c-dim">$</span> <span class="c-cmd">npx -y postzebra mcp --read-only</span>  <span class="c-ok">✓ read/validate only</span></pre>
+          </div>
+          <div class="term-status">
+            <span><strong>npm install</strong> · <code>0</code> runtime packages</span>
+            <span>Validate → Scan Secrets → Publish</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="band-alt" id="overview">
+    <!-- Stage 2: 3 Simple Bento Pillars -->
+    <section class="band-alt" id="why">
       <div class="container">
         <div class="section-head">
-          <h2>Built for agents. Zero bloat.</h2>
-          <p>Zero runtime dependencies. Works locally in seconds, scales to managed OAuth when you need it.</p>
+          <h2>Light by design. Safe by default.</h2>
+          <p>Everything an AI agent needs to publish cleanly—without running a self-hosted server stack.</p>
         </div>
         <div class="pillars">
           <article class="pillar">
-            <div class="pillar-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="4 17 10 11 4 5"/>
-                <line x1="12" y1="19" x2="20" y2="19"/>
-              </svg>
-            </div>
-            <h3>9 local adapters</h3>
-            <p>Publish directly with your own keys. No database, no Docker, no background daemon.</p>
+            <div class="pillar-num">0</div>
+            <h3>Zero dependencies</h3>
+            <p>Pure TypeScript on Node 20+ native <code>fetch</code>. No Docker, no Postgres, no Redis, and zero third-party supply-chain bloat.</p>
           </article>
           <article class="pillar">
-            <div class="pillar-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
-                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
-                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
-                <path d="M17.5 14v7M14 17.5h7"/>
-              </svg>
-            </div>
-            <h3>Native MCP &amp; Skill</h3>
-            <p>Drop-in stdio MCP server with pre-flight validation, dry-run mode, and thread splitting.</p>
+            <div class="pillar-num is-blue">1</div>
+            <h3>Validate, then publish</h3>
+            <p>One command or 3-line MCP config. Checks character limits, tags, and thread splits before a single byte goes live.</p>
           </article>
           <article class="pillar">
-            <div class="pillar-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10Z"/>
-              </svg>
-            </div>
-            <h3>Managed Cloud OAuth</h3>
-            <p>Skip developer app reviews. Connect 25+ social, CMS, video, and podcast channels in one click.</p>
+            <div class="pillar-num is-green">Safe</div>
+            <h3>Built for autonomous agents</h3>
+            <p>Blocks leaked API keys and PEM secrets before publish, locks <code>.env</code> and <code>.github/workflows/</code>, and supports <code>--read-only</code> mode.</p>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- Stage 3: Local vs Cloud Mental Choice -->
     <section class="band-white" id="channels">
       <div class="container">
         <div class="section-head">
           <h2>Start local. Scale to cloud.</h2>
-          <p>Same CLI. Same MCP schema. Switch when your channels outgrow self-hosted keys.</p>
+          <p>Same CLI. Same MCP schema. Upgrade only when you want managed OAuth, scheduling, and live proof.</p>
         </div>
         <div class="compare-grid">
           <div class="tier-card tier-local">
@@ -785,15 +1089,15 @@
             <ul class="check-list">
               <li>
                 <span class="check-dot" aria-hidden="true">✓</span>
-                <span>Zero runtime dependencies</span>
+                <span>0 runtime dependencies · instant <code>npx</code> startup</span>
               </li>
               <li>
                 <span class="check-dot" aria-hidden="true">✓</span>
-                <span>Built-in validator, dry-run &amp; thread split</span>
+                <span>Pre-flight validator, dry-run &amp; secret-leak DLP</span>
               </li>
               <li>
                 <span class="check-dot" aria-hidden="true">✓</span>
-                <span>Local stdio MCP &amp; SKILL.md included</span>
+                <span>Local stdio MCP, <code>--read-only</code> mode &amp; <code>SKILL.md</code></span>
               </li>
             </ul>
             <div class="tier-foot">
@@ -805,12 +1109,11 @@
             <div>
               <div class="tier-kicker">Managed OAuth</div>
               <h3>ShowInAI Cloud</h3>
-              <p class="tier-sub">25+ channels, live proof, and AI attribution.</p>
+              <p class="tier-sub">25+ channels, timed scheduling, and 48h live proof.</p>
             </div>
             <div class="pill-cloud">
               <span class="pill">X</span>
               <span class="pill">LinkedIn</span>
-              <span class="pill">YouTube</span>
               <span class="pill">Instagram</span>
               <span class="pill">Threads</span>
               <span class="pill">Facebook</span>
@@ -821,21 +1124,21 @@
               <span class="pill">HubSpot</span>
               <span class="pill">Medium</span>
               <span class="pill">Substack</span>
-              <span class="pill">Spotify</span>
-              <span class="pill pill-accent">+11 more</span>
+              <span class="pill">Tumblr</span>
+              <span class="pill pill-accent">+12 more</span>
             </div>
             <ul class="check-list">
               <li>
                 <span class="check-dot" aria-hidden="true">✓</span>
-                <span>1-click OAuth &amp; encrypted token refresh</span>
+                <span>1-click OAuth &amp; encrypted server-side token refresh</span>
               </li>
               <li>
                 <span class="check-dot" aria-hidden="true">✓</span>
-                <span>48-hour live URL verification receipts</span>
+                <span>Scheduled publishing (<code>--schedule</code>) &amp; human approval gates</span>
               </li>
               <li>
                 <span class="check-dot" aria-hidden="true">✓</span>
-                <span>AI search citation &amp; GA4 traffic lift</span>
+                <span>48-hour live URL verification &amp; AI citation attribution</span>
               </li>
             </ul>
             <div class="tier-foot">
@@ -845,13 +1148,130 @@
         </div>
       </div>
     </section>
+
+    <!-- Stage 4: Progressive Disclosure Tech Specs -->
+    <section class="band-alt" id="specs">
+      <div class="container">
+        <div class="section-head">
+          <h2>Under the hood.</h2>
+          <p>Simple on the surface. Engineered for real production security when you look closer.</p>
+        </div>
+
+        <div class="specs-stack">
+          <details class="spec-item">
+            <summary>
+              <div>
+                <div class="spec-sum-title">Security guardrails built into every call</div>
+                <div class="spec-sum-sub">DLP secret scanner, sensitive file locks, workflow protection &amp; read-only MCP</div>
+              </div>
+              <span class="spec-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="spec-body">
+              <div class="guard-grid">
+                <div class="guard-card">
+                  <strong>Secret-leak DLP scanner</strong>
+                  <p>Inspects title, body, and excerpt before dispatch to block API keys, JWTs, bearer tokens, and PEM private keys with zero secret echo.</p>
+                </div>
+                <div class="guard-card">
+                  <strong>Sensitive file-read guard</strong>
+                  <p>Refuses <code>--body</code> reads from <code>.env</code>, <code>~/.ssh</code>, <code>~/.aws</code>, <code>~/.postzebra</code>, and <code>*.pem</code>/<code>*.key</code> paths to stop prompt-injection exfiltration.</p>
+                </div>
+                <div class="guard-card">
+                  <strong>GitHub PR path lock</strong>
+                  <p>Blocks path traversal (<code>..</code>) and refuses writes into <code>.github/workflows/</code> so an agent can never inject CI code.</p>
+                </div>
+                <div class="guard-card">
+                  <strong>Read-only &amp; scoped tokens</strong>
+                  <p>Run <code>postzebra mcp --read-only</code> (or <code>POSTZEBRA_READ_ONLY=1</code>) to disable writes. Cloud API keys enforce workspace-level scopes and SSRF host guards.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="spec-item">
+            <summary>
+              <div>
+                <div class="spec-sum-title">PostZebra vs. heavy self-hosted schedulers</div>
+                <div class="spec-sum-sub">Why a zero-dependency MCP beats running Docker + Postgres + Redis just to post</div>
+              </div>
+              <span class="spec-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="spec-body">
+              <table class="spec-table">
+                <thead>
+                  <tr>
+                    <th>Dimension</th>
+                    <th>PostZebra</th>
+                    <th>Heavy Self-Hosted Stacks</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Runtime dependencies</td>
+                    <td class="is-win">0 packages (Node 20+ native)</td>
+                    <td>100+ packages</td>
+                  </tr>
+                  <tr>
+                    <td>Infrastructure required</td>
+                    <td class="is-win">None — runs via <code>npx</code></td>
+                    <td>Docker + Postgres + Redis + queue workers</td>
+                  </tr>
+                  <tr>
+                    <td>Setup time</td>
+                    <td class="is-win">&lt; 10 seconds</td>
+                    <td>30+ minutes + ongoing upgrades</td>
+                  </tr>
+                  <tr>
+                    <td>Agent safety guardrails</td>
+                    <td class="is-win">Built-in DLP, path locks &amp; <code>--read-only</code></td>
+                    <td>Prompt-only (risk of accidental live posts)</td>
+                  </tr>
+                  <tr>
+                    <td>Open-source license</td>
+                    <td class="is-win">MIT (permissive)</td>
+                    <td>AGPL-3.0 / closed source</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+
+          <details class="spec-item">
+            <summary>
+              <div>
+                <div class="spec-sum-title">MCP tools &amp; quick answers</div>
+                <div class="spec-sum-sub">What tools are exposed and when to switch from Local to Cloud</div>
+              </div>
+              <span class="spec-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="spec-body">
+              <dl class="faq-list">
+                <div>
+                  <dt>Is it really zero runtime dependencies?</dt>
+                  <dd>Yes. Run <code>npm view postzebra dependencies</code>—there are zero third-party runtime packages. PostZebra uses Node 20+ native <code>fetch</code> and a minimal JSON-RPC stdio MCP implementation.</dd>
+                </div>
+                <div>
+                  <dt>What MCP tools does PostZebra expose?</dt>
+                  <dd><code>postzebra_channels</code> (inspect local &amp; cloud channels), <code>postzebra_validate</code> (check length, tags, canonical URLs &amp; DLP), and <code>postzebra_publish</code> (dry-run, immediate, or scheduled via <code>scheduled_at</code>). Hosted ShowInAI MCP adds full delivery status &amp; AI visibility tools.</dd>
+                </div>
+                <div>
+                  <dt>When should I use ShowInAI Cloud instead of Local?</dt>
+                  <dd>Stay on PostZebra Local (MIT, free) when posting to developer blogs, WordPress, Ghost, Bluesky, Mastodon, Discord, Telegram, or GitHub PRs with your own keys. Switch to ShowInAI Cloud when you want 1-click OAuth for X, LinkedIn, Instagram, Threads, Reddit, Shopify, and Webflow without applying for social developer apps.</dd>
+                </div>
+              </dl>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
     <div class="container foot-inner">
-      <div>PostZebra · MIT License · Built by <a href="https://www.showinai.com/">ShowInAI</a></div>
+      <div>PostZebra · MIT License · 0 Dependencies · Built by <a href="https://www.showinai.com/">ShowInAI</a></div>
       <div class="foot-links">
         <a href="https://github.com/postzebra/postzebra" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.npmjs.com/package/postzebra" target="_blank" rel="noopener noreferrer">npm</a>
         <a href="https://www.showinai.com/features/agent-multi-platform-publishing/">ShowInAI Cloud</a>
         <a href="/llms.txt">llms.txt</a>
       </div>
@@ -863,11 +1283,11 @@
       var tabs = document.querySelectorAll(".term-tab");
       var panes = document.querySelectorAll(".term-pane");
       var copyBtn = document.getElementById("copy-btn");
-      var activeKey = "cli";
+      var activeKey = "mcp";
 
       tabs.forEach(function (tab) {
         tab.addEventListener("click", function () {
-          activeKey = tab.getAttribute("data-tab") || "cli";
+          activeKey = tab.getAttribute("data-tab") || "mcp";
           tabs.forEach(function (t) {
             t.setAttribute("aria-selected", t === tab ? "true" : "false");
           });
