@@ -8,7 +8,8 @@
 
 <p align="center">
   <strong>Publish everywhere. Zero bloat.</strong><br />
-  The simple, safe, zero-dependency open-source social media scheduler, MCP &amp; CLI for Claude Code, OpenClaw, Cursor, and ChatGPT.
+  Simple, safe, zero-dependency open-source social media scheduler, MCP server &amp; CLI for Claude Code, OpenClaw, Cursor, and ChatGPT.<br />
+  Post to all social media and developer blogs across 9 free local adapters or 25+ cloud social media API platforms.
 </p>
 
 <p align="center">
@@ -28,9 +29,9 @@
 
 ---
 
-## Connect in 10 Seconds
+## Connect Social Media MCP in 10 Seconds
 
-Drop this into Claude Code, OpenClaw, or Cursor — **0 runtime dependencies**, no Docker, no Postgres, no Redis:
+Drop this into Claude Code, OpenClaw, or Cursor to schedule and publish social media posts with MCP — **0 runtime dependencies**, no Docker, no Postgres, no Redis:
 
 ```json
 {
@@ -43,7 +44,7 @@ Drop this into Claude Code, OpenClaw, or Cursor — **0 runtime dependencies**, 
 }
 ```
 
-Or publish straight from your terminal:
+Or post to all social media and developer blogs straight from your terminal (`social CLI`):
 
 ```bash
 npx -y postzebra publish --channels devto,bluesky --title "Launch" --body ./post.md
@@ -76,7 +77,7 @@ npx -y postzebra publish --channels devto,bluesky --title "Launch" --body ./post
 
 ## Start Local. Scale to Cloud.
 
-Same CLI. Same MCP schema. Start free with your own API keys, or switch to ShowInAI Cloud when you want 1-click OAuth, scheduling, and live URL proof.
+One open-source social media scheduler, CLI, and MCP schema. Post across 9 free local platforms with your own keys, or connect ShowInAI Cloud when you want a managed **social media scheduling API** for AI agents with 1-click OAuth and 48-hour live URL proof.
 
 | | PostZebra Local (MIT · Free) | [ShowInAI Cloud](https://www.showinai.com/features/agent-multi-platform-publishing/) |
 | :--- | :--- | :--- |
@@ -116,7 +117,9 @@ $ npx -y postzebra mcp --read-only
 </details>
 
 <details>
-<summary><strong>PostZebra vs. heavy self-hosted schedulers</strong></summary>
+<summary><strong>PostZebra vs. heavy self-hosted open-source social media managers</strong></summary>
+
+PostZebra is built as a lightweight, zero-dependency alternative to Docker-based open-source social media schedulers and enterprise-priced social media APIs:
 
 | Dimension | PostZebra | Heavy Self-Hosted Stacks |
 | :--- | :--- | :--- |
@@ -129,9 +132,9 @@ $ npx -y postzebra mcp --read-only
 </details>
 
 <details>
-<summary><strong>ShowInAI Cloud (<code>--schedule</code> CLI &amp; Hosted Streamable HTTP MCP)</strong></summary>
+<summary><strong>ShowInAI Cloud Social Media Scheduling API (<code>--schedule</code> CLI &amp; Hosted Streamable HTTP MCP)</strong></summary>
 
-Skip developer app reviews on X, LinkedIn, Instagram, Threads, Reddit, Shopify, and Webflow — with timed scheduling (`--schedule`) and 48-hour live URL verification:
+Use PostZebra as a unified **social media API for AI agents** across X, LinkedIn, Instagram, Threads, Reddit, Pinterest, Shopify, and Webflow — skip developer app reviews with timed scheduling (`--schedule`) and 48-hour live URL verification:
 
 ```bash
 npx -y postzebra login --token ac_live_showinai_...
