@@ -5,3 +5,5 @@ dist-test/
 .env.*
 *.log
 .DS_Store
+.wrangler/
+keywords/

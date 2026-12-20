@@ -1,6 +1,6 @@
 # PostZebra
 
-> PostZebra is a simple, safe, zero-dependency MIT open-source publishing MCP server and CLI for AI agents (Claude Code, OpenClaw, Cursor, and ChatGPT), built by ShowInAI. It runs directly on Node.js 20+ native `fetch` via `npx` with 9 free local BYO-Key adapters and optional ShowInAI Cloud managed OAuth across 25+ platforms.
+> PostZebra is a simple, safe, zero-dependency MIT open-source social media scheduler, MCP server, and CLI for AI agents (Claude Code, OpenClaw, Cursor, and ChatGPT), built by ShowInAI. Post to all social media and developer blogs directly on Node.js 20+ native `fetch` via `npx` with 9 free local BYO-Key adapters and optional ShowInAI Cloud social media API and scheduling API across 25+ managed OAuth platforms.
 
 - Homepage: https://postzebra.com/
 - npm Package (`0` runtime dependencies): https://www.npmjs.com/package/postzebra

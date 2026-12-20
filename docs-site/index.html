@@ -3,26 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PostZebra — Safe, Zero-Dependency Publishing MCP &amp; CLI (MIT)</title>
-  <meta name="description" content="Simple, safe, open-source publishing MCP &amp; CLI with 0 dependencies. Publish to 9 local &amp; 25+ cloud platforms from Claude Code, OpenClaw, Cursor &amp; ChatGPT.">
-  <meta name="keywords" content="PostZebra, open-source publishing MCP, zero-dependency MCP server, publishing CLI, multi-platform publishing AI agent, Claude Code MCP, OpenClaw, Cursor">
+  <title>PostZebra — Open-Source Social Media Scheduler, MCP &amp; CLI</title>
+  <meta name="description" content="Free, safe, zero-dependency open-source social media scheduler, MCP &amp; CLI. Post to all social media via local keys or a 25+ platform social media API (MIT).">
+  <meta name="keywords" content="PostZebra, open-source social media scheduler, free social media scheduler, social media MCP, social media API, social media scheduling API, post to all social media at once, social CLI, OpenClaw, Claude Code MCP">
   <link rel="canonical" href="https://postzebra.com/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Cpath d='M7 10.5L25 7v3.4L7 13.9v-3.4zm0 6.2l18-3.5v3.4L7 20.1v-3.4zm0 6.2l12.5-2.4v3.4L7 26.3v-3.4z' fill='%23fff'/%3E%3C/svg%3E">
   <meta property="og:site_name" content="PostZebra">
-  <meta property="og:title" content="PostZebra — Safe, Zero-Dependency Publishing MCP &amp; CLI (MIT)">
-  <meta property="og:description" content="Simple, safe, open-source publishing MCP &amp; CLI with 0 dependencies. Publish across 9 local and 25+ cloud platforms from Claude Code, OpenClaw, Cursor &amp; ChatGPT.">
+  <meta property="og:title" content="PostZebra — Open-Source Social Media Scheduler, MCP &amp; CLI">
+  <meta property="og:description" content="Free, safe, zero-dependency open-source social media scheduler, MCP &amp; CLI. Post to all social media via local keys or a 25+ platform social media API (MIT).">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://postzebra.com/">
   <meta property="og:image" content="https://postzebra.com/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="PostZebra — Safe, zero-dependency open-source publishing MCP &amp; CLI for AI agents.">
+  <meta property="og:image:alt" content="PostZebra — Open-source social media scheduler, MCP server, and CLI with zero runtime dependencies.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="PostZebra — Safe, Zero-Dependency Publishing MCP &amp; CLI (MIT)">
-  <meta name="twitter:description" content="Simple, safe, open-source publishing MCP &amp; CLI with 0 dependencies across 9 local and 25+ cloud platforms.">
+  <meta name="twitter:title" content="PostZebra — Open-Source Social Media Scheduler, MCP &amp; CLI">
+  <meta name="twitter:description" content="Free, safe, zero-dependency open-source social media scheduler, MCP &amp; CLI across 9 local and 25+ cloud API platforms.">
   <meta name="twitter:image" content="https://postzebra.com/og-image.png">
   <script type="application/ld+json">
   {
@@ -37,7 +37,7 @@
         "@type": "SoftwareApplication",
         "name": "PostZebra",
         "applicationCategory": "DeveloperApplication",
-        "applicationSubCategory": "MCP Server & Publishing CLI",
+        "applicationSubCategory": "Open-Source Social Media Scheduler, MCP Server & CLI",
         "operatingSystem": "macOS, Linux, Windows",
         "softwareRequirements": "Node.js 20+",
         "url": "https://postzebra.com/",
@@ -50,13 +50,13 @@
           "priceCurrency": "USD"
         },
         "featureList": [
-          "Zero runtime dependencies on Node.js 20+ native fetch",
+          "Free MIT open-source social media scheduler, MCP server, and CLI with zero runtime dependencies",
           "Built-in DLP secret-leak scanner, sensitive path guard, and read-only MCP mode",
           "Simple 10-second npx setup for Claude Code, OpenClaw, Cursor, and ChatGPT",
-          "MIT open-source with 9 free local BYO-Key publishing adapters",
-          "Optional ShowInAI Cloud upgrade for 25+ managed OAuth platforms, scheduling, and 48-hour live URL checks"
+          "Post to all social media and developer blogs across 9 free local BYO-Key adapters",
+          "Optional ShowInAI Cloud social media API and scheduling API for 25+ managed OAuth platforms with 48-hour live URL checks"
         ],
-        "description": "PostZebra is a simple, safe, zero-dependency MIT open-source publishing MCP server and CLI for AI agents, supporting 9 free local adapters and 25+ ShowInAI Cloud managed OAuth platforms.",
+        "description": "PostZebra is a simple, safe, zero-dependency MIT open-source social media scheduler, MCP server, and CLI for AI agents, supporting 9 free local adapters and 25+ ShowInAI Cloud social media API platforms.",
         "creator": {
           "@type": "Organization",
           "name": "ShowInAI",
@@ -73,18 +73,18 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is PostZebra really zero runtime dependencies?",
+            "name": "Is PostZebra really a free, zero-dependency open-source social media scheduler and MCP?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. PostZebra ships with zero third-party runtime packages in package.json (verifiable via npm view postzebra dependencies). It runs on Node.js 20+ native fetch with a minimal JSON-RPC stdio MCP server."
+              "text": "Yes. PostZebra is a free MIT open-source social media scheduler, MCP server, and CLI with zero third-party runtime dependencies in package.json (verifiable via npm view postzebra dependencies). It runs directly on Node.js 20+ native fetch."
             }
           },
           {
             "@type": "Question",
-            "name": "What MCP tools does PostZebra expose?",
+            "name": "How do I schedule social media posts with MCP or OpenClaw?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "PostZebra exposes four stdio MCP tools: list_channels to inspect local and cloud platforms, validate_post for pre-flight length, tag, and DLP checks, publish_post for dry-run, live, or scheduled publishing, and get_cloud_status."
+              "text": "Add npx -y postzebra mcp to Claude Code, OpenClaw, or Cursor to expose list_channels, validate_post, publish_post, and get_cloud_status. Pass scheduled_at in publish_post or --schedule in the CLI to schedule posts through the ShowInAI Cloud social media scheduling API."
             }
           },
           {
@@ -92,7 +92,7 @@
             "name": "When should I use ShowInAI Cloud instead of PostZebra Local?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Use PostZebra Local (MIT, free) with your own API keys for Dev.to, Hashnode, Ghost, WordPress, Bluesky, Mastodon, Discord, Telegram, and GitHub PRs. Upgrade to ShowInAI Cloud for 1-click OAuth, timed scheduling, and 48-hour live checks across 25+ platforms including X, LinkedIn, Instagram, Reddit, Shopify, and Webflow."
+              "text": "Use PostZebra Local (MIT, free) with your own API keys for Dev.to, Hashnode, Ghost, WordPress, Bluesky, Mastodon, Discord, Telegram, and GitHub PRs. Upgrade to ShowInAI Cloud to post to all social media at once via one social media API with 1-click OAuth on X, LinkedIn, Instagram, Reddit, Shopify, and Webflow."
             }
           }
         ]
@@ -1030,7 +1030,7 @@
     <section class="hero">
       <div class="container">
         <h1>Publish everywhere.<br><span class="h1-tone">Zero bloat.</span></h1>
-        <p class="lead">PostZebra is a simple, safe, zero-dependency open-source MCP &amp; CLI for publishing across 9 local and 25+ cloud platforms.</p>
+        <p class="lead">PostZebra is a simple, safe, zero-dependency open-source social media scheduler, MCP, and CLI for 9 local and 25+ cloud API platforms.</p>
 
         <div class="cta-row">
           <a class="btn btn-primary" href="#quickstart" id="cta-connect">Connect in 10 seconds</a>
@@ -1155,7 +1155,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Start local. Scale to cloud.</h2>
-          <p>Same CLI and MCP schema. Add managed OAuth and scheduling only when you need it.</p>
+          <p>One open-source social CLI and MCP to post across blogs and social media at once — add our managed social media scheduling API only when you need it.</p>
         </div>
 
         <div class="compare-grid">
@@ -1310,16 +1310,16 @@
             <div class="faq-visible-head">Quick Answers &amp; MCP Tools</div>
             <dl class="faq-list">
               <div>
-                <dt>Is PostZebra really zero runtime dependencies?</dt>
-                <dd>Yes. PostZebra ships with zero third-party runtime packages in <code>package.json</code> (verifiable via <code>npm view postzebra dependencies</code>). It runs on Node.js 20+ native <code>fetch</code> with a minimal JSON-RPC stdio MCP server.</dd>
+                <dt>Is PostZebra really a free, zero-dependency open-source social media scheduler and MCP?</dt>
+                <dd>Yes. PostZebra is a free MIT open-source social media scheduler, MCP server, and CLI with zero third-party runtime dependencies in <code>package.json</code> (verifiable via <code>npm view postzebra dependencies</code>). It runs directly on Node.js 20+ native <code>fetch</code>.</dd>
               </div>
               <div>
-                <dt>What MCP tools does PostZebra expose?</dt>
-                <dd>PostZebra exposes four stdio MCP tools: <code>list_channels</code> to inspect local and cloud platforms, <code>validate_post</code> for pre-flight length, tag, and DLP checks, <code>publish_post</code> for dry-run, live, or scheduled publishing, and <code>get_cloud_status</code>.</dd>
+                <dt>How do I schedule social media posts with MCP or OpenClaw?</dt>
+                <dd>Add <code>npx -y postzebra mcp</code> to Claude Code, OpenClaw, or Cursor to expose <code>list_channels</code>, <code>validate_post</code>, <code>publish_post</code>, and <code>get_cloud_status</code>. Pass <code>scheduled_at</code> in <code>publish_post</code> or <code>--schedule</code> in the CLI to schedule posts through the ShowInAI Cloud social media scheduling API.</dd>
               </div>
               <div>
                 <dt>When should I use ShowInAI Cloud instead of PostZebra Local?</dt>
-                <dd>Use PostZebra Local (MIT, free) with your own API keys for Dev.to, Hashnode, Ghost, WordPress, Bluesky, Mastodon, Discord, Telegram, and GitHub PRs. Upgrade to ShowInAI Cloud for 1-click OAuth, timed scheduling, and 48-hour live checks across 25+ platforms including X, LinkedIn, Instagram, Reddit, Shopify, and Webflow.</dd>
+                <dd>Use PostZebra Local (MIT, free) with your own API keys for Dev.to, Hashnode, Ghost, WordPress, Bluesky, Mastodon, Discord, Telegram, and GitHub PRs. Upgrade to ShowInAI Cloud to post to all social media at once via one social media API with 1-click OAuth on X, LinkedIn, Instagram, Reddit, Shopify, and Webflow.</dd>
               </div>
             </dl>
           </div>

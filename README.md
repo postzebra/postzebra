@@ -8,8 +8,7 @@
 
 <p align="center">
   <strong>Publish everywhere. Zero bloat.</strong><br />
-  The lightweight publishing MCP &amp; CLI for Claude Code, OpenClaw, Cursor, and ChatGPT.<br />
-  Simple to run. Safe by default.
+  The simple, safe, zero-dependency open-source social media scheduler, MCP &amp; CLI for Claude Code, OpenClaw, Cursor, and ChatGPT.
 </p>
 
 <p align="center">
