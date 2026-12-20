@@ -3,25 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PostZebra — Lightweight, Zero-Dependency Publishing MCP &amp; CLI for AI Agents</title>
-  <meta name="description" content="The lightweight, zero-dependency publishing MCP server and CLI for Claude Code, OpenClaw, Cursor, and ChatGPT. No Docker, no database, built-in secret-leak guardrails.">
+  <title>PostZebra — Safe, Zero-Dependency Publishing MCP &amp; CLI (MIT)</title>
+  <meta name="description" content="Simple, safe, open-source publishing MCP &amp; CLI with 0 dependencies. Publish to 9 local &amp; 25+ cloud platforms from Claude Code, OpenClaw, Cursor &amp; ChatGPT.">
+  <meta name="keywords" content="PostZebra, open-source publishing MCP, zero-dependency MCP server, publishing CLI, multi-platform publishing AI agent, Claude Code MCP, OpenClaw, Cursor">
   <link rel="canonical" href="https://postzebra.com/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Cpath d='M7 10.5L25 7v3.4L7 13.9v-3.4zm0 6.2l18-3.5v3.4L7 20.1v-3.4zm0 6.2l12.5-2.4v3.4L7 26.3v-3.4z' fill='%23fff'/%3E%3C/svg%3E">
   <meta property="og:site_name" content="PostZebra">
-  <meta property="og:title" content="PostZebra — Publish Everywhere. Zero Bloat.">
-  <meta property="og:description" content="Lightweight, zero-dependency MCP &amp; CLI for AI agents. Simple to run, safe by default, scales to 25+ ShowInAI Cloud OAuth channels.">
+  <meta property="og:title" content="PostZebra — Safe, Zero-Dependency Publishing MCP &amp; CLI (MIT)">
+  <meta property="og:description" content="Simple, safe, open-source publishing MCP &amp; CLI with 0 dependencies. Publish across 9 local and 25+ cloud platforms from Claude Code, OpenClaw, Cursor &amp; ChatGPT.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://postzebra.com/">
   <meta property="og:image" content="https://postzebra.com/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="PostZebra — Publish everywhere. Zero bloat. Zero-dependency publishing MCP &amp; CLI for AI agents.">
+  <meta property="og:image:alt" content="PostZebra — Safe, zero-dependency open-source publishing MCP &amp; CLI for AI agents.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="PostZebra — Publish Everywhere. Zero Bloat.">
-  <meta name="twitter:description" content="Zero-dependency TypeScript MCP &amp; CLI for Claude Code, OpenClaw, Cursor, and ChatGPT. Safe by default.">
+  <meta name="twitter:title" content="PostZebra — Safe, Zero-Dependency Publishing MCP &amp; CLI (MIT)">
+  <meta name="twitter:description" content="Simple, safe, open-source publishing MCP &amp; CLI with 0 dependencies across 9 local and 25+ cloud platforms.">
   <meta name="twitter:image" content="https://postzebra.com/og-image.png">
   <script type="application/ld+json">
   {
@@ -36,12 +37,26 @@
         "@type": "SoftwareApplication",
         "name": "PostZebra",
         "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "MCP Server & Publishing CLI",
         "operatingSystem": "macOS, Linux, Windows",
+        "softwareRequirements": "Node.js 20+",
         "url": "https://postzebra.com/",
         "image": "https://postzebra.com/og-image.png",
         "codeRepository": "https://github.com/postzebra/postzebra",
         "license": "https://opensource.org/licenses/MIT",
-        "description": "Lightweight, zero-dependency multi-platform publishing MCP server and CLI for AI agents (Claude Code, OpenClaw, Cursor, ChatGPT) with built-in secret-leak guardrails and ShowInAI Cloud managed OAuth.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Zero runtime dependencies on Node.js 20+ native fetch",
+          "Built-in DLP secret-leak scanner, sensitive path guard, and read-only MCP mode",
+          "Simple 10-second npx setup for Claude Code, OpenClaw, Cursor, and ChatGPT",
+          "MIT open-source with 9 free local BYO-Key publishing adapters",
+          "Optional ShowInAI Cloud upgrade for 25+ managed OAuth platforms, scheduling, and 48-hour live URL checks"
+        ],
+        "description": "PostZebra is a simple, safe, zero-dependency MIT open-source publishing MCP server and CLI for AI agents, supporting 9 free local adapters and 25+ ShowInAI Cloud managed OAuth platforms.",
         "creator": {
           "@type": "Organization",
           "name": "ShowInAI",
@@ -51,6 +66,35 @@
           "https://github.com/postzebra/postzebra",
           "https://www.npmjs.com/package/postzebra",
           "https://www.showinai.com/features/agent-multi-platform-publishing/"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is PostZebra really zero runtime dependencies?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. PostZebra ships with zero third-party runtime packages in package.json (verifiable via npm view postzebra dependencies). It runs on Node.js 20+ native fetch with a minimal JSON-RPC stdio MCP server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What MCP tools does PostZebra expose?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "PostZebra exposes four stdio MCP tools: list_channels to inspect local and cloud platforms, validate_post for pre-flight length, tag, and DLP checks, publish_post for dry-run, live, or scheduled publishing, and get_cloud_status."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should I use ShowInAI Cloud instead of PostZebra Local?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use PostZebra Local (MIT, free) with your own API keys for Dev.to, Hashnode, Ghost, WordPress, Bluesky, Mastodon, Discord, Telegram, and GitHub PRs. Upgrade to ShowInAI Cloud for 1-click OAuth, timed scheduling, and 48-hour live checks across 25+ platforms including X, LinkedIn, Instagram, Reddit, Shopify, and Webflow."
+            }
+          }
         ]
       }
     ]
@@ -213,12 +257,12 @@
     }
 
     .lead {
-      font-size: clamp(18px, 2vw, 21px);
+      font-size: clamp(18px, 2vw, 20px);
       font-weight: 400;
       line-height: 1.55;
       letter-spacing: 0.004em;
       color: var(--ink-2);
-      max-width: 44ch;
+      max-width: 54ch;
       text-wrap: balance;
       margin: 0 auto 34px;
     }
@@ -866,6 +910,23 @@
       max-width: 72ch;
     }
 
+    .faq-visible {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+    }
+
+    .faq-visible-head {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 20px;
+    }
+
     .faq-list dt {
       font-size: 15.5px;
       font-weight: 600;
@@ -965,11 +1026,11 @@
   </header>
 
   <main>
-    <!-- Stage 1: Hero — Two-Tone Headline + Living Product Showcase -->
+    <!-- Stage 1: Hero — Two-Tone Headline + Front-Loaded Answer Capsule + Live Product Showcase -->
     <section class="hero">
       <div class="container">
         <h1>Publish everywhere.<br><span class="h1-tone">Zero bloat.</span></h1>
-        <p class="lead">Zero-dependency publishing MCP &amp; CLI for AI agents.</p>
+        <p class="lead">PostZebra is a simple, safe, zero-dependency open-source MCP &amp; CLI for publishing across 9 local and 25+ cloud platforms.</p>
 
         <div class="cta-row">
           <a class="btn btn-primary" href="#quickstart" id="cta-connect">Connect in 10 seconds</a>
@@ -1028,8 +1089,8 @@
 <span class="c-dim">$</span> <span class="c-cmd">npx -y postzebra mcp --read-only</span>  <span class="c-ok">✓ inspect &amp; validate only</span></pre>
           </div>
           <div class="term-status">
-            <span><strong>MIT Open Source</strong> · <code>0</code> runtime dependencies · Node 20+</span>
-            <span>No Docker · No database</span>
+            <span><strong>MIT Open Source</strong> · <code>0</code> dependencies · Built-in DLP safety</span>
+            <span>Claude Code · OpenClaw · Cursor · ChatGPT</span>
           </div>
         </div>
       </div>
@@ -1061,7 +1122,7 @@
                 <div class="bar-track"><div class="bar-fill-heavy"></div></div>
               </div>
             </div>
-            <p class="bento-copy"><strong>Zero dependencies.</strong> Pure Node 20+ native <code>fetch</code>. No Docker, no Postgres, no Redis.</p>
+            <p class="bento-copy"><strong>Zero dependencies.</strong> Pure TypeScript on Node 20+ native <code>fetch</code> — runs directly via <code>npx</code> with zero runtime packages.</p>
           </article>
 
           <article class="bento-card">
@@ -1072,7 +1133,7 @@
                 <div class="pipe-row"><span><span class="pipe-step">03</span>Dispatch &amp; verify URL</span><span class="c-ok">✓</span></div>
               </div>
             </div>
-            <p class="bento-copy"><strong>Validate, then publish.</strong> Checks character limits, tags, and thread splits before anything goes live.</p>
+            <p class="bento-copy"><strong>Simple 10-second workflow.</strong> One command or 3-line MCP config validates limits, tags, and thread splits before dispatch.</p>
           </article>
 
           <article class="bento-card">
@@ -1083,7 +1144,7 @@
                 <div class="guard-line"><span class="g-pill-ok">✓ LOCKED</span><span class="g-text">mcp --read-only</span></div>
               </div>
             </div>
-            <p class="bento-copy"><strong>Built for autonomous agents.</strong> Blocks leaked secrets and sensitive paths automatically, with <code>--read-only</code> mode.</p>
+            <p class="bento-copy"><strong>Safe by default.</strong> Built-in DLP blocks leaked secrets and sensitive paths automatically, with <code>--read-only</code> MCP mode.</p>
           </article>
         </div>
       </div>
@@ -1245,31 +1306,23 @@
             </div>
           </details>
 
-          <details class="spec-item">
-            <summary>
+          <div class="faq-visible" id="faq">
+            <div class="faq-visible-head">Quick Answers &amp; MCP Tools</div>
+            <dl class="faq-list">
               <div>
-                <div class="spec-sum-title">MCP tools &amp; quick answers</div>
-                <div class="spec-sum-sub">Exposed stdio tools and when to switch from Local to Cloud</div>
+                <dt>Is PostZebra really zero runtime dependencies?</dt>
+                <dd>Yes. PostZebra ships with zero third-party runtime packages in <code>package.json</code> (verifiable via <code>npm view postzebra dependencies</code>). It runs on Node.js 20+ native <code>fetch</code> with a minimal JSON-RPC stdio MCP server.</dd>
               </div>
-              <span class="spec-chevron" aria-hidden="true">+</span>
-            </summary>
-            <div class="spec-body">
-              <dl class="faq-list">
-                <div>
-                  <dt>Is it really zero runtime dependencies?</dt>
-                  <dd>Yes. Run <code>npm view postzebra dependencies</code> — there are zero third-party runtime packages. PostZebra uses Node 20+ native <code>fetch</code> and a minimal JSON-RPC stdio MCP implementation.</dd>
-                </div>
-                <div>
-                  <dt>What MCP tools does PostZebra expose?</dt>
-                  <dd><code>list_channels</code> (inspect local &amp; cloud channels), <code>validate_post</code> (check length, tags, canonical URLs &amp; DLP), <code>publish_post</code> (dry-run, immediate, or scheduled via <code>scheduled_at</code>), and <code>get_cloud_status</code>. Hosted ShowInAI MCP adds full delivery status &amp; AI visibility tools.</dd>
-                </div>
-                <div>
-                  <dt>When should I use ShowInAI Cloud instead of Local?</dt>
-                  <dd>Stay on PostZebra Local (MIT, free) when posting to developer blogs, WordPress, Ghost, Bluesky, Mastodon, Discord, Telegram, or GitHub PRs with your own keys. Switch to ShowInAI Cloud when you want 1-click OAuth for X, LinkedIn, Instagram, Threads, Reddit, Shopify, and Webflow without applying for social developer apps.</dd>
-                </div>
-              </dl>
-            </div>
-          </details>
+              <div>
+                <dt>What MCP tools does PostZebra expose?</dt>
+                <dd>PostZebra exposes four stdio MCP tools: <code>list_channels</code> to inspect local and cloud platforms, <code>validate_post</code> for pre-flight length, tag, and DLP checks, <code>publish_post</code> for dry-run, live, or scheduled publishing, and <code>get_cloud_status</code>.</dd>
+              </div>
+              <div>
+                <dt>When should I use ShowInAI Cloud instead of PostZebra Local?</dt>
+                <dd>Use PostZebra Local (MIT, free) with your own API keys for Dev.to, Hashnode, Ghost, WordPress, Bluesky, Mastodon, Discord, Telegram, and GitHub PRs. Upgrade to ShowInAI Cloud for 1-click OAuth, timed scheduling, and 48-hour live checks across 25+ platforms including X, LinkedIn, Instagram, Reddit, Shopify, and Webflow.</dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </div>
     </section>

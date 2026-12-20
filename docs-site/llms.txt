@@ -1,6 +1,6 @@
 # PostZebra
 
-> Lightweight, zero-dependency multi-platform publishing MCP server & CLI for AI agents (Claude Code, OpenClaw, Cursor, Codex, ChatGPT), built by ShowInAI. No Docker, no database, safe by default.
+> PostZebra is a simple, safe, zero-dependency MIT open-source publishing MCP server and CLI for AI agents (Claude Code, OpenClaw, Cursor, and ChatGPT), built by ShowInAI. It runs directly on Node.js 20+ native `fetch` via `npx` with 9 free local BYO-Key adapters and optional ShowInAI Cloud managed OAuth across 25+ platforms.
 
 - Homepage: https://postzebra.com/
 - npm Package (`0` runtime dependencies): https://www.npmjs.com/package/postzebra
@@ -8,14 +8,20 @@
 - Managed OAuth Cloud (25+ Platforms, Scheduling & 48h Live Verification): https://www.showinai.com/features/agent-multi-platform-publishing/
 - Hosted Remote MCP Server: https://mcp.showinai.com/mcp
 
-## Built-in Security Guardrails
-- Secret-leak DLP scanner blocking API keys, JWTs, bearer tokens, and PEM private keys before dispatch
-- Sensitive path blocker refusing `--body` reads on `.env`, `~/.ssh`, `~/.aws`, `~/.postzebra`, and `*.pem` / `*.key`
-- GitHub PR path guard blocking `..` traversal and `.github/workflows/` writes
-- `--read-only` / `POSTZEBRA_READ_ONLY=1` MCP flag for audit-only agent sessions
+## Core Principles
+- **Simple**: 10-second `npx -y postzebra mcp` setup or 1-command CLI publishing.
+- **Zero dependencies**: 0 third-party runtime packages in `package.json`; pure TypeScript on Node.js 20+ native `fetch`.
+- **Safe by default**: Built-in secret-leak DLP scanner, sensitive file-read guard (`.env`, `~/.ssh`, `~/.aws`, `~/.postzebra`, `*.pem`, `*.key`), GitHub PR `.github/workflows/` lock, and `--read-only` MCP mode.
+- **Open source**: MIT license, auditable TypeScript source.
 
-## Local Free BYO-Key Channels (9)
+## Exposed Stdio MCP Tools
+- `list_channels`: Inspect local and cloud platforms and configuration state.
+- `validate_post`: Pre-flight check character limits, canonical URLs, tags, and DLP secret leaks.
+- `publish_post`: Dry-run, publish immediately, or schedule (`scheduled_at`) across local or cloud targets.
+- `get_cloud_status`: Inspect ShowInAI Cloud authentication state and hosted MCP endpoint.
+
+## Local Free BYO-Key Platforms (9)
 - devto, hashnode, ghost, wordpress, bluesky, mastodon, discord, telegram, github_pr
 
-## ShowInAI Cloud Managed OAuth Channels (MCP & CLI)
+## ShowInAI Cloud Managed OAuth Platforms (25+ total)
 - x, linkedin, threads, instagram, facebook, pinterest, reddit, vimeo, shopify, webflow, hubspot, tumblr, medium, substack
