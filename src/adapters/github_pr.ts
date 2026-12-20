@@ -48,7 +48,7 @@ export class GitHubPrAdapter implements ChannelAdapter {
       "Content-Type": "application/json",
       Accept: "application/vnd.github+json",
       Authorization: `Bearer ${token}`,
-      "User-Agent": "postzebra/0.1.0",
+      "User-Agent": "postzebra/0.1.1",
     };
     const apiBase = `https://api.github.com/repos/${repo}`;
     const title = (req.title ?? "").trim();

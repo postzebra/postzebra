@@ -208,7 +208,7 @@ export function createMcpHandler(deps: McpDependencies = {}) {
           capabilities: { tools: {} },
           serverInfo: {
             name: "postzebra",
-            version: "0.1.0",
+            version: "0.1.1",
           },
         },
       };

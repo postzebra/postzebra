@@ -8,7 +8,7 @@ import { dispatchPublish, startMcpStdioServer } from "./mcp.js";
 import type { PlatformId, PublishRequest } from "./types.js";
 import { validatePublishRequest } from "./validator.js";
 
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 
 function printHelp(): void {
   console.log(`PostZebra v${VERSION} — Open-Source Multi-Platform Publishing CLI & MCP (by ShowInAI)

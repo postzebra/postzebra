@@ -44,7 +44,7 @@ export async function publishViaShowInAICloud(
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
-      "User-Agent": "postzebra/0.1.0",
+      "User-Agent": "postzebra/0.1.1",
     },
     body: JSON.stringify({
       channels: platforms,

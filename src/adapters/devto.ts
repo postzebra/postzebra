@@ -46,7 +46,7 @@ export class DevtoAdapter implements ChannelAdapter {
       headers: {
         "Content-Type": "application/json",
         "api-key": apiKey,
-        "User-Agent": "postzebra/0.1.0",
+        "User-Agent": "postzebra/0.1.1",
       },
       body: JSON.stringify(payload),
     });
