@@ -10,6 +10,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZHWV5ME07T"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZHWV5ME07T');
+  </script>
+  <!-- Microsoft Clarity -->
+  <script>
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zvwwdgqoac");
+  </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Cpath d='M7 10.5L25 7v3.4L7 13.9v-3.4zm0 6.2l18-3.5v3.4L7 20.1v-3.4zm0 6.2l12.5-2.4v3.4L7 26.3v-3.4z' fill='%23fff'/%3E%3C/svg%3E">
   <meta property="og:site_name" content="PostZebra">
   <meta property="og:title" content="PostZebra — Open-Source Social Media Scheduler, MCP &amp; CLI">
@@ -1348,7 +1364,14 @@
       var ctaConnect = document.getElementById("cta-connect");
       var activeKey = "demo";
 
-      function activateTab(key) {
+      function track(name, params) {
+        try {
+          if (typeof window.gtag === "function") window.gtag("event", name, params || {});
+          if (typeof window.clarity === "function") window.clarity("event", name);
+        } catch (_) {}
+      }
+
+      function activateTab(key, fromUser) {
         activeKey = key;
         tabs.forEach(function (t) {
           t.setAttribute("aria-selected", t.getAttribute("data-tab") === key ? "true" : "false");
@@ -1357,19 +1380,39 @@
           p.classList.toggle("is-active", p.getAttribute("data-pane") === key);
         });
         if (copyBtn) copyBtn.textContent = "Copy";
+        if (fromUser) track("tab_switch", { tab: key });
       }
 
       tabs.forEach(function (tab) {
         tab.addEventListener("click", function () {
-          activateTab(tab.getAttribute("data-tab") || "demo");
+          activateTab(tab.getAttribute("data-tab") || "demo", true);
         });
       });
 
       if (ctaConnect) {
         ctaConnect.addEventListener("click", function () {
-          activateTab("mcp");
+          activateTab("mcp", false);
+          track("cta_click", { cta_label: "connect_in_10s", cta_target: "#quickstart" });
         });
       }
+
+      document.querySelectorAll("a[href]").forEach(function (link) {
+        var href = link.getAttribute("href") || "";
+        if (href.indexOf("showinai.com") !== -1 || href.indexOf("github.com/postzebra") !== -1 || href.indexOf("npmjs.com") !== -1) {
+          link.addEventListener("click", function () {
+            track("cta_click", { cta_label: (link.textContent || "").trim().slice(0, 48), cta_target: href });
+          });
+        }
+      });
+
+      document.querySelectorAll("details.spec-item").forEach(function (det) {
+        det.addEventListener("toggle", function () {
+          if (det.open) {
+            var title = det.querySelector(".spec-sum-title");
+            track("spec_expand", { spec_title: title ? title.textContent.trim() : "spec" });
+          }
+        });
+      });
 
       if (copyBtn && navigator.clipboard) {
         copyBtn.addEventListener("click", function () {
@@ -1377,6 +1420,7 @@
           var raw = pane ? pane.getAttribute("data-raw") || pane.textContent : "";
           navigator.clipboard.writeText(raw).then(function () {
             copyBtn.textContent = "Copied";
+            track("copy_snippet", { tab: activeKey });
             setTimeout(function () { copyBtn.textContent = "Copy"; }, 1600);
           }).catch(function () {});
         });
